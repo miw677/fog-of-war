@@ -1,0 +1,65 @@
+# Justin's Fog of War chess bots: the museum
+
+This repo holds every version of the bot that Justin built for the Fog of War chess arena of MIT 6.7980 (team Fogbreakers). It starts with the first rule-based bot and ends with the bot in the arena today. Each version has its own folder.
+
+- **In the arena now:** [justin_v35](versions/justin_v35) (arena version v25, active since 2026-11-29, 10:53 EST).
+- **Versions:** justin_v01 to justin_v35. Ten of them played in the arena. Most of the others were careful experiments that did not pass their test rules, which we wrote down before each test.
+- **v19:** it failed an offline check, and its folder was deleted during development. justin_v19 is rebuilt from the patch we kept.
+- **Languages:** Python 3. A C++ search core was added in v24, and ONNX neural networks in v31.
+
+## How the bot grew
+
+1. **First bot (v1, 11/16).** The starter kit's random bot plus 8 scoring rules, such as king safety, fair trades and danger from the fog. It scored 80% against the course baseline. Arena v4.
+2. **Belief (v2, 11/16).** A particle filter guesses where the hidden enemy pieces are, and each move is checked on 48 guessed boards. 93% against v1. Arena v5.
+3. **Search (v3 to v13, 11/17 to 11/19).**
+   - v3: PIMC search. On many guessed boards, try our move, the opponent's best reply and the captures that follow.
+   - v4: thinking time based on the clock. About +141 Elo against v2. Arena v10.
+   - v5 to v9: an opponent model learned from arena games, hidden checks, and rules for risky captures.
+   - v12 and v13: the search runs in two worker processes, plus exact speed-ups. Arena v17.
+4. **Many ideas, few wins (v14 to v30, 11/19 to 11/27).** We tested many ideas, most of them in 400-game matches and some only offline: repetition rules, a hidden-check bonus, 1000 particles, calibrated capture risk, loose pieces, passed pawns, deeper search, and vision and king-exposure terms. Most of them did not help. Three did:
+   - v20: positional terms for quiet moves. Arena v18.
+   - v23: a pawn-shield term. Arena v19.
+   - v24 and v25: the search rewritten in C++. Arena v20.
+5. **Learning from the champion (v31 to v35, 11/27 to 11/28).**
+   - v31: a network that imitates Greek Gift, the arena's #1 team, gives move hints. About +92 Elo. Arena v22.
+   - v33: the same network also predicts the opponent's moves inside the belief. Arena v23, 79% in 24 games.
+   - v34 and v35: an opponent network retrained on the games of 30 teams. v35 is arena v25 (78% in its first 38 games).
+
+## Timeline
+
+Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbers that are missing belong to teammates' bots.
+
+<!-- TIMELINE START -->
+| Version | Date | Idea | Local test | Verdict / arena |
+|---|---|---|---|---|
+| [justin_v01](versions/justin_v01) | 2026-11-16 | Starter-kit random bot + 8 scoring rules: king safety, fair trades, fog danger | vs baseline.py, 200 games: 80.2% (75-86); vs random, 200 games: 97.5% (95-100) | first bot (missed the 90% goal vs baseline.py); uploaded as arena v4; arena: v4: 92 games, 17W 2D 73L = 19.6% (12.7-28.8), performance ~1139 |
+<!-- TIMELINE END -->
+
+## What the folders contain
+- **The code:** each folder is copied from our development repository, where the same version is called `safe_vNN`. That old name still appears inside the code and notes.
+- **English only:** many comments and docstrings in our development code were in Chinese. Here they are translated into English, and the code itself is unchanged. For every translated Python file, `tools/museum.py check` confirms two things: the syntax tree is identical to the original once all strings are masked, and every string without Chinese text is unchanged.
+- **run.sh:** for each version we packed for the arena, `run.sh` is the packed one, so it starts the bot with the arena settings. The development `run.sh` uses the default settings, where the newest features are off. All other files are the same as in the ZIP.
+- **Tests:** `test_*.py` are the unit tests we ran in the development repository. Many of them compare a version with its parent folder, or read files that exist only there, so not all of them run here.
+- **museum.json:** one record per version: the source folder and commit, the date, the idea, the test result, the verdict and the ZIP's SHA-256.
+
+## Run a version
+
+```sh
+cd versions/justin_v35
+bash build.sh    # only versions with fowcore.cpp (v24 and later)
+python3 referee.py --trusted-local \
+  --white 'bash run.sh' --black 'python3 uniform_random.py --seed 7' \
+  --base-time 180 --increment 2 --output game.json
+```
+
+You need Python 3 with `chess==1.11.2`. From v31 on, you also need `numpy` and `onnxruntime`, and from v24 on `g++`. To upload a version, zip the folder's contents without `test_*.py`, `__pycache__` and `libfowcore.so`.
+
+## Add a new version
+
+```sh
+python3 tools/museum.py add --dev ~/FogOfWar --num 36 --date 2026-11-30T12:00:00-05:00 \
+  --idea "v35 + ..." --test "..." --verdict "..." [--zip ~/FogOfWar/bots/safe_v36.zip]
+python3 tools/museum.py check --dev ~/FogOfWar
+```
+
+`add` copies the committed folder and translates its Chinese comments with a line table that is kept outside this repo. Then it updates `museum.json` and this README's timeline, and makes one commit. `check` confirms that every folder still matches its source.
