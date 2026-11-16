@@ -15,6 +15,24 @@
         "bot.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 2,
+      "name": "justin_v02",
+      "source": "bots/safe_v2",
+      "source_commit": "71c2a9ea0afa872bdad0d1d9e50bc4c82d8f2a38",
+      "date": "2026-11-16T12:01:00-05:00",
+      "idea": "v1 + particle-filter belief of hidden enemy pieces; moves checked on 48 guessed boards",
+      "test": "vs v1, 200 games: 93.2% (90.0-96.5); vs baseline.py, 200 games: 99.0% (98-100)",
+      "verdict": "new best; uploaded as arena v5",
+      "arena": "v5: 106 games, 43W 9D 54L = 44.8% (35.7-54.3), performance ~1409",
+      "zip_sha256": "f91e3303e8a9640b19fd698a105afd8abfb7778dec9b352c0e44b6687a9ad0ca",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }
