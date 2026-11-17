@@ -34,6 +34,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 |---|---|---|---|---|
 | [justin_v01](versions/justin_v01) | 2026-11-16 | Starter-kit random bot + 8 scoring rules: king safety, fair trades, fog danger | vs baseline.py, 200 games: 80.2% (75-86); vs random, 200 games: 97.5% (95-100) | first bot (missed the 90% goal vs baseline.py); uploaded as arena v4; arena: v4: 92 games, 17W 2D 73L = 19.6% (12.7-28.8), performance ~1139 |
 | [justin_v02](versions/justin_v02) | 2026-11-16 | v1 + particle-filter belief of hidden enemy pieces; moves checked on 48 guessed boards | vs v1, 200 games: 93.2% (90.0-96.5); vs baseline.py, 200 games: 99.0% (98-100) | new best; uploaded as arena v5; arena: v5: 106 games, 43W 9D 54L = 44.8% (35.7-54.3), performance ~1409 |
+| [justin_v03](versions/justin_v03) | 2026-11-17 | v2 + PIMC search: on sampled boards try our move, best reply, captures | vs v2, 200 games: 55.5% (49.7-61.3) | not uploaded (gain unclear); base for v4 |
 <!-- TIMELINE END -->
 
 ## What the folders contain
