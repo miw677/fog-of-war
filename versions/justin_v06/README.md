@@ -1,0 +1,355 @@
+# safe_v6: safe_v5 + hidden checks in the PIMC search (Task 4.10)
+
+The PIMC search plays each sampled world with full information. So when the opponent's reply
+checks our king, the search lets us answer the check perfectly, even when the checking piece
+stands on a square we cannot see. Real games are different. In our cached arena games we missed
+29% of the hidden checks we could have escaped (visible checks: 0%), and our opponents missed
+30% of ours. The six top teams' opponents missed 23-30% of the top teams' hidden checks, and the
+top teams give about twice as many hidden checks as they receive. In arena v10 (safe_v4), 14 of
+31 losses were a hidden check with an escape that we did not play.
+
+`pimc.Search.fog_world_value` (used when `fog_checks=1`):
+- A reply that checks our king, with every checking piece on a square we cannot see, is worth
+  (1 - `fog_miss_us`) x (our best answer) + `fog_miss_us` x (loss).
+- Our move that checks their king, with every checking piece on a square they cannot see, is
+  worth (1 - `fog_miss_them`) x (their best reply) + `fog_miss_them` x (win).
+- A position where the side to move can take the enemy king stays a plain win (no blend).
+- "Cannot see" follows the arena observation exactly (`pimc.sees_piece`): an enemy piece is
+  visible iff one of the viewer's pieces could capture it with a pseudo-legal move, en passant
+  included. Tested against `referee.observation` on random positions.
+- The alpha-beta bounds for a blended reply are transformed, so the values equal a search without
+  pruning (tested on random positions). About 7% more nodes than safe_v5.
+
+| Flag | Default | Meaning |
+|---|---:|---|
+| `fog_checks` | 1 | 0 = off: plays exactly like safe_v5 (same moves, notes and RNG use; tested) |
+| `fog_miss_us` | 0.25 | share of hidden checks on our king that we miss (arena v10: 29%; v5 locally 14%) |
+| `fog_miss_them` | 0.2 | share of our hidden checks the opponent misses (arena: 23-30%; top teams 7-33%) |
+
+Changed from safe_v5: `pimc.py` (`sees_piece`, `hidden_check`, `fog_world_value`), `bot.py`
+(the three weights), `test_v5_weights.py` and `test_v4.py` (the safe_v4 / v3 parity tests also set
+`fog_checks=0`). New: `test_v6_fog.py` (12 tests; one added after the Codex review).
+
+---
+
+# safe_v5: safe_v4 + an opponent move model in the belief (Task 4.9)
+
+Real opponents do not move at random: they like captures and attacks on our king. safe_v4's
+belief counted every consistent opponent move once, so a hidden attack on our king looked
+unlikely. safe_v5 gives every possible board (particle) a weight:
+
+- After the opponent's move: child weight = parent weight x pi(move | parent). pi is a softmax
+  over all pseudo-legal moves with cheap features, fitted on arena games (`opponent_model.py`,
+  weights in `opponent_weights.py`, made by `tools/fit_opponent_model.py`). pi is computed only
+  for parents with at least one consistent child.
+- After our move, a child keeps its parent's weight. The same board reached in several ways adds
+  the weights; a way that reaches the fifty-move limit would have ended the game and adds nothing.
+- Parents are expanded heaviest first, so the 0.4 s belief deadline drops the least likely ones.
+- More than `particles` (300) boards: systematic resampling into 300 slots, merged into distinct
+  boards with weight count / 300. The reserve keeps the boards that were not chosen (heaviest
+  first, with their own weights). Repaired or rebuilt boards get equal weights.
+- PIMC: with unequal weights, `belief.sample_weighted(k)` gives k systematic draws in random
+  order, each with weight 1/k: a board appears floor or ceil of k x its weight times (the same
+  object each time). So when the search deadline stops the world loop early (about half of the
+  decisions), the completed draws are still a fair sample of the belief, not only its heaviest
+  boards (review fix; heaviest-first worlds had left out the unlikely opponent moves).
+  `Search(reuse=True)` (set when the worlds repeat a board) risk-checks and searches a repeated
+  board once per decision. King risk = share of the COMPLETED draws; value = mean over them (the
+  10% worst-world part stays a plain minimum). The rule ranking's `belief.sample(k)` uses the same
+  systematic draws (multinomial draws had added up to 3 points of noise to the rule scores). The
+  repetition hint checks a repeated board once, with its summed weight. With equal weights all of
+  this is the safe_v4 code and arithmetic.
+
+| Flag | Default | Meaning |
+|---|---:|---|
+| `opp_model` | 1 | 0 = off, plays exactly like safe_v4 (same moves, same RNG use; tested). 1 = `opponent_weights.py`. 2 = `opponent_weights_v4.py` (a model of safe_v4's own moves, for a mechanism test only) |
+| `opp_eps` | -1 | pi = (1 - eps) softmax + eps / N; below 0 means the `EPS` of the weights file |
+
+Safety. The model is imported lazily when `bot.BeliefTracker` is built and tried once on the
+start position; any import, weight or output error turns it off (one stderr line per process)
+and the belief is safe_v4's. During a game, a model error (exception, NaN or negative
+probability, missing move) switches the model off for the rest of the game (one stderr line);
+an exception in `update_belief` also switches it off. An error in the weighted samplers
+(`sample`, `sample_weighted`) sets equal weights, switches the model off (one stderr line) and
+uses safe_v4's sampler; `choose_move` also calls `sample_weighted` inside its `try`, so a sampling
+bug gives the rule move, never `main()`'s random fallback move. `belief_stratify` only acts while
+all weights are equal. With `keep_reserve=1`, the merge after our move gives each particle its
+exact share from before the resampling (`belief.shares`) and each reserve board its own share,
+so every board counts once (review fix: the resampled weights had counted the reserve twice).
+
+Changed from safe_v4: `belief.py`, `pimc.py`, `anytime.py`, `bot.py`, `repetition.py` (optional
+weights in `Repetitions.probability`), `test_v4.py` (`V3_FLAGS` also sets `opp_model=0`). New:
+`opponent_model.py`, `opponent_weights.py`, `opponent_weights_v4.py`, `test_opponent_model.py`
+(Part A) and `test_v5_weights.py` (Part B: safe_v4 parity on replays and decisions, weights,
+brute-force reference update, samplers, weighted PIMC, failures, deadline order).
+
+```bash
+(cd bots/safe_v5 && python3 -m unittest discover -p 'test_*.py')
+```
+
+Timing (2026-11-18, this workstation, load average about 2 from other jobs): `observe()` through
+`bot.update_belief` at a 180 s clock on 20 local replays (`matches/*task48*`, one side each, 965
+opponent-move updates). The real model costs 6.8 us per move, the stub 11 us.
+Script: `logs/task49_scratch/measure_observe.py`.
+
+| Soft cap | Model | Opponent-move update: mean / p95 / max | Deadline stops | Mean particles |
+|---|---|---|---:|---:|
+| 0.4 s | off (safe_v4) | 126 / 410 / 427 ms | 7.8% | 176 |
+| 0.4 s | stub, 11 us/move | 146 / 414 / 436 ms | 11.9% | 181 |
+| 0.4 s | real | 132 / 411 / 429 ms | 9.0% | 177 |
+| 0.18 s | off (safe_v4) | 91 / 191 / 208 ms | 29.8% | 176 |
+| 0.18 s | stub, 10 us/move | 94 / 191 / 204 ms | 32.2% | 176 |
+| 0.18 s | real | 90 / 192 / 207 ms | 30.8% | 173 |
+
+0.18 s of local work is about what 0.4 s buys on the 2.2x slower arena CPU. Updates after our own
+move: mean 7-9 ms, max about 0.1 s in all runs. No belief failures; the model never switched off.
+
+Integration check (2026-11-18, idle machine, load below 1): the same 20 replays and 965
+opponent-move updates, trackers built by `bot.BeliefTracker` with `opp_model` 0 or 1 (the real
+model: 4.7-4.8 us per move, 15-17% of the opponent-move update time). "Cut" = the soft deadline
+stopped the expansion. Script: `logs/task49_scratch/integ/time_observe.py`.
+
+| Limit | opp_model | Opponent-move update: mean / p50 / p95 / max | Cut | Mean particles | Depletions |
+|---|---|---|---:|---:|---:|
+| none | 0 | 102 / 35 / 334 / 784 ms | - | 187 | 61 |
+| none | 1 | 115 / 57 / 396 / 585 ms | - | 174 | 44 |
+| 0.4 s (bot) | 0 | 101 / 36 / 340 / 427 ms | 0.7% | 187 | 59 |
+| 0.4 s (bot) | 1 | 116 / 54 / 403 / 430 ms | 4.2% | 174 | 47 |
+| 0.18 s (arena-like) | 0 | 75 / 31 / 188 / 200 ms | 23.5% | 184 | 51 |
+| 0.18 s (arena-like) | 1 | 86 / 62 / 190 / 207 ms | 26.7% | 178 | 46 |
+
+The model adds about 13-15% to the mean update; no optimization was needed (limit: 50%).
+
+---
+
+# safe_v4 base (the text below is safe_v4's README)
+
+A copy of safe_v3 with clock management, anytime PIMC and a small repetition
+preference enabled. Queen/rook stratification, larger beliefs and positional
+leaf evaluation are implemented but **OFF until measured**. This task supplies
+code and smoke checks, not evidence of a playing-strength gain or upload advice.
+
+Only `bots/safe_v4/` was edited. `referee.py`, `uniform_random.py`, `run.sh` and
+the three old test files are copied unchanged. `run.sh` uses LF. The v3 search
+stays in `pimc.py`; its only change is a four-line `eval_v2` hook in `material()`.
+Wider search is isolated in `anytime.py`. Review fixes to v3 can be applied to
+v4 without merging a rewritten search.
+
+## Clock and complete rounds
+
+The protocol header is `color base_seconds increment_seconds`; subsequent
+numeric prompts give our remaining seconds, before the current turn's work is
+charged. Both players get an observation after every ply. Arena processes can
+receive two buffered observations when resumed. All bookkeeping, both belief
+updates, ranking, risk checks, repetition prediction and search share the turn
+target:
+
+```
+clamp((remaining - 25) / 100 + 0.75 * increment, 0.15, 5.0)
+```
+
+Below 30 seconds the target becomes 0.4 seconds. It also shrinks below half the
+remaining clock for emergencies. At 180 + 2 the initial target is 3.05 seconds;
+book moves and small searches can return sooner. The 100 moves are a **rolling
+horizon**, not an estimate counting down toward a particular ending move.
+`data/arena/index.json` contains 549 unique games: median 83 plies, p90 140,
+p95 162, p99 209, max 375 (about 188 moves per side). A rolling horizon protects
+against games beyond these quantiles. With full budget use and a 2 s increment,
+the clock approaches 75 s; allowing 50 ms extra per turn leaves about 94 s after
+150 moves. These are allocation simulations, not runtime guarantees.
+
+The observation handler times from each arrival. It accumulates work on the
+preceding observation and subtracts all elapsed time since the latest arrival
+before choosing. It excludes an opponent's idle thinking gap in the local
+runner. The belief's 0.18 s soft update target remains; clock management adds
+an absolute ceiling to expansion and rescue so they cannot intentionally extend
+the turn target. Small overshoots remain possible for one rule score, book or
+fallback work, final bookkeeping, and OS scheduling.
+
+Anytime mode samples up to 256 worlds, checks every legal move for king risk,
+and starts value search on eight candidates (plus any possible king capture).
+After two complete rounds, it can grow to 16 if at least 0.8 s and twice the
+estimated catch-up cost remain. Extra candidates must first finish **all prior
+worlds**. A failed expansion keeps the old completed results. Subsequent
+incomplete rounds are discarded, just as in v3. Search stops at the clock
+ceiling or when all sampled worlds finish; it does not pad easy turns with sleep.
+At low clock it retains v3's eight/four-world caps and skips widening.
+
+## Repetition
+
+The exported observation tracker records every real observation, including
+those replayed by the position benchmark. The key contains our pieces, visible
+enemy pieces, side to move and our castling rights. A candidate is a third-repeat
+hint only if its resulting knowledge key already occurred twice in at least
+90% of its risk worlds. Partial prediction samples supply no hint.
+
+A material lead of at least two pawns in the capture/promotion ledger **or** a
+PIMC value of at least `tanh(2 / pimc_scale)` triggers a 0.18 penalty. A lead of
+at most -2 or correspondingly negative search value gives a 0.06 draw bonus.
+Otherwise the adjustment is zero. If estimates conflict, the ahead criterion
+takes precedence. These adjustments are small compared with a pawn (1 rule
+point). They enter only after the king-risk filter. The rule-only path also
+uses the ledger preference when it has history and sampled worlds.
+
+This is a knowledge-based hint, not proof of the arena's actual repetition:
+unseen pieces, enemy castling rights and en passant can differ. It only detects
+a repetition immediately after our candidate move, not one on a later reply.
+
+## Optional experiments
+
+`belief_stratify=1` covers distinct enemy queen configurations first, then rook
+squares, then fills the remaining slots randomly. It applies to capping and
+sampling. Rare queen/rook hypotheses survive when space permits. This changes
+the sampling distribution and can overrepresent rare threats; it cannot invent
+a queen square already absent from all surviving worlds.
+
+`belief_more_particles=1` raises the live cap to 600 when the allocated turn
+target is at least 2 s; otherwise it uses `particles`. In deterministic mode it
+uses at least 600 from construction, so the existing benchmark can measure it.
+The default remains 300. `belief_stratify` is also honored when that benchmark
+constructs `bot.BeliefTracker` directly.
+
+`eval_v2=1` adds small symmetric centralization terms, pawn advancement, a
+back-rank/side preference for kings, and king exposure along lines into fog.
+Exposure uses a cheap vision approximation (attacks and pawn pushes; no
+castling/EP vision) for each side of each sampled leaf. Values remain in pawn
+units before the existing tanh compression. Terminal FOW rules are unchanged.
+
+## Flags and defaults
+
+Every entry is in `bot.WEIGHTS` and accepts `--set NAME=VALUE`. The following
+switches control new behavior:
+
+| Flag | Default | Meaning |
+|---|---:|---|
+| `clock_manage` | 1 | Whole-turn allocation and belief rescue ceiling |
+| `pimc_anytime` | 1 | Up to the larger world cap; optional candidate expansion |
+| `avoid_repeat` | 1 | Small lead-dependent third-repeat preference |
+| `belief_stratify` | 0 | Queen/rook coverage during capping and sampling |
+| `belief_more_particles` | 0 | Raise belief cap when time permits |
+| `eval_v2` | 0 | Positional leaf evaluation |
+| `deterministic` | 0 | Unlimited clock, fixed `pimc_worlds` / `pimc_candidates` |
+
+| New setting | Default | Meaning |
+|---|---:|---|
+| `time_reserve` | 25 | Seconds kept in reserve |
+| `time_moves_left` | 100 | Rolling horizon, own moves |
+| `time_increment_fraction` | 0.75 | Fraction of actual protocol increment |
+| `time_min_move`, `time_max_move` | 0.15, 5.0 | Normal lower and upper target, seconds |
+| `time_low_clock`, `time_fast_seconds` | 30, 0.4 | Low-clock threshold / target, seconds |
+| `time_clock_fraction` | 0.5 | Emergency fraction of remaining clock |
+| `pimc_max_worlds` | 256 | Anytime world cap |
+| `pimc_max_candidates` | 16 | Expansion cap, also at most twice the starting shortlist |
+| `pimc_expand_rounds` | 2 | Complete rounds before expansion attempt |
+| `pimc_expand_seconds` | 0.8 | Minimum spare seconds before expansion |
+| `belief_large_particles`, `belief_large_seconds` | 600, 2 | Larger cap / required turn target |
+| `repeat_probability`, `repeat_lead` | 0.9, 2 | Required agreement / material lead in pawns |
+| `repeat_penalty`, `repeat_bonus` | 0.18, 0.06 | Ahead penalty / behind bonus, rule points |
+| `eval_pst` | 1 | Multiplier for positional and pawn-advancement terms |
+| `eval_pawn_advance` | 0.04 | Pawn advancement per rank, pawn units |
+| `eval_king_exposure` | 0.04 | Penalty per open ray into fog, pawn units |
+
+All inherited v3 defaults are retained:
+
+| Setting(s) | Default(s) | Meaning |
+|---|---|---|
+| `unsafe_king`, `king_risk`, `check` | -1000, 50, 1 | Certain king loss, sampled risk, attack reward |
+| `fog_ray`, `fog_knight`, `fog_pawn_risk`, `king_fog` | -0.2, -0.1, 0, 0 | Supplemental fog safety |
+| `castle`, `king_walk`, `develop`, `noise` | 0.5, -0.3, 0.1, 0.05 | Rule preferences / random tie noise |
+| `particles`, `sample` | 300, 48 | Belief cap / rule sample (16 at low clock) |
+| `keep_reserve`, `hidden_check`, `moved_risk`, `queen_guard` | 0, 0, 0, 0 | Inherited optional experiments |
+| `pimc` | 1 | Search enabled; 0 selects rules |
+| `pimc_candidates`, `pimc_worlds` | 8, 24 | Initial shortlist / fixed-mode worlds |
+| `pimc_low_worlds`, `pimc_critical_worlds` | 8, 4 | World caps at low/critical clock |
+| `pimc_low_clock`, `pimc_critical_clock` | 30, 10 | Inherited low/critical thresholds, seconds |
+| `pimc_depth`, `pimc_scale`, `pimc_mean` | 4, 4, 0.9 | Capture depth / tanh scale / mean fraction |
+| `pimc_risk`, `pimc_weight` | 0.02, 4 | Risk veto threshold / search score multiplier |
+| `pimc_margin`, `pimc_choices` | 0.1, 3 | Near-tie margin / random choices (at most 3) |
+| `pimc_seconds`, `pimc_clock_fraction` | 0.4, 0.025 | Legacy chooser caps with `clock_manage=0` |
+| `pimc_turn_seconds` | 1.3 | Legacy turn cap with `clock_manage=0` |
+| `pimc_belief_seconds` | 0.18 | Soft target for each belief update |
+
+Restore v3's decision and belief behavior with:
+
+```bash
+bash bots/safe_v4/run.sh --set clock_manage=0 --set pimc_anytime=0 \
+  --set avoid_repeat=0 --set belief_stratify=0 --set belief_more_particles=0 \
+  --set eval_v2=0 --set deterministic=0
+```
+
+The old `pimc=0` rule path is preserved. Disable the v4 switches as well to
+restore full v2 behavior, including belief timing and repetition preferences.
+
+## Deterministic position benchmark
+
+`--set deterministic=1` uses fixed worlds/candidates and no chooser clock.
+Belief replay should use `observe(..., deadline=None)`, as the benchmark does.
+For compatibility, lifting **all four** legacy time caps to at least 1e9 also
+selects this mode automatically. This is exactly what Task 4.4's existing
+`tools/bench_positions.py` does; no tool changes are required. Counterfactual
+suggestions do not modify real-move repetition history.
+
+```bash
+python3 tools/bench_positions.py run bots/safe_v4 --tag task46_fixed
+python3 tools/bench_positions.py run bots/safe_v4 --tag task46_stratify --set belief_stratify=1
+```
+
+Fixed mode still honors explicitly enabled repetition, stratification and
+evaluation flags, while stopping after the requested worlds. Realtime bench
+mode inherits the existing driver's external `pimc_turn_seconds=1.3` allowance;
+set that to 5 when measuring the new clock manager. The arena protocol loop
+uses the computed whole-turn target directly.
+
+## Verification
+
+```bash
+export PATH=~/.venvs/fow/bin:$PATH
+(cd bots/safe_v4 && nice -n 10 python3 -m unittest test_belief test_bot test_pimc test_v4)
+```
+
+The original 45 tests are retained. The additional tests cover allocation caps,
+low clock, actual increment, a simulated 150-move game, bounded belief rescue,
+fixed-mode compatibility with the existing bench, atomic candidate expansion,
+third occurrence and signed preferences, ledger promotions, rare queen/rook
+survival, evaluation signs and exact flags-off v3 moves, notes, belief states
+and both RNG streams. Flags-off comparisons freeze time so both copies complete
+the same worlds; normal wall-clock cutoffs are not reproducible under load.
+
+Task 4.6 verification completed (2026-11-18): **64 tests passed in 32.509 s**.
+The four authorized smoke games used the unchanged `tools/run_matches.py`,
+`--games 4 --workers 1 --tag task46_smoke`, under `nice -n 10`, at 180 + 2.
+Its output root was redirected inside this folder, with absolute bot paths,
+to honor the task's file restriction. Other independent jobs were running.
+
+- Result: **2 wins / 1 draw / 1 loss** in 435 s. Score 62.5%; the runner's
+  very wide 95% interval is 15.6%–100%. This is a smoke check only.
+- Safe_v4: **207 moves, pooled mean 1.941095 s, maximum 3.207504 s**.
+  The mean of the four per-game means is 1.954072 s. No move exceeded 5 s.
+- **Zero crashes, illegal moves, time forfeits, invalid stdout, referee warnings,
+  search exceptions or belief exceptions on either side.** Protocol traces were
+  complete and every output was `ready` or `move ...`.
+- All 203 searched moves completed at least one value world; mean completed
+  worlds was **99.57**, and 164 searched moves used 16 candidates. Four moves
+  used the inherited opening book. Minimum ending clock was **172.9 s**.
+- The draw was a threefold repetition. Repetition preference is deliberately
+  small and knowledge-based; it does not eliminate all such draws.
+
+Audit and source hashes: [test_smoke_summary.json](test_smoke_summary.json).
+Raw replays and the match runner summary are in
+`test_artifacts/matches/safe_v4_vs_safe_v2_task46_smoke/`, named
+`test_game_0000.json` through `test_game_0003.json` and `test_summary.json`.
+The generated files use `test_` prefixes so `tools/pack_bot.py` excludes them,
+just as it excludes test source and the `test_results.txt` unit-test log.
+
+## Pending review and evidence
+
+Review fixes, position-benchmark screening and paired 200+ game testing remain
+for Tasks 4.7/4.8. Time use and repetition preferences have not yet established
+a 95% CI gain. PIMC still assumes perfect information per world, has shallow
+quiet-move search, and cannot detect threats missing from its belief. Large
+risk samples can also change which moves pass the safety filter. Longer search
+and optional positional terms need idle-machine timing and strength checks.
+
+Suggested AI_USAGE.md row (the parent file was not edited in this task):
+
+| 2026-11-18 | Codex | Task 4.6: copied safe_v3 to safe_v4; implemented clock-based whole-turn budgets, anytime PIMC, repetition preference, optional queen/rook stratification and leaf evaluation; added compatibility/regression tests and four smoke games; no strength claim. |
