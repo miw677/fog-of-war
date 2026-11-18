@@ -69,6 +69,24 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 5,
+      "name": "justin_v05",
+      "source": "bots/safe_v5",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-18T13:58:29-05:00",
+      "idea": "v4 + belief boards weighted by an opponent model learned from arena games",
+      "test": "vs v4, 400 games (200 at 82+0.9, 200 at 180+2): 54.1% (49.9-58.3), ~+29 Elo (0..+58)",
+      "verdict": "met its upload rule; ZIP ready but never uploaded",
+      "arena": "",
+      "zip_sha256": "4026dec75a692f5dcf592b0ba4bd5976714826eea6dc9d7f83e9ba547f77eb16",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }

@@ -1,0 +1,344 @@
+"""Bounded perfect-information search over belief worlds (FOW, not check chess)."""
+import math
+import time
+from dataclasses import dataclass
+
+import chess
+
+
+class SearchExpired(Exception):
+    pass
+
+
+@dataclass
+class Result:
+    values: dict
+    risks: dict
+    worlds: int = 0
+    risk_worlds: int = 0
+    nodes: int = 0
+    expired: bool = False
+    mass: float = 0.0  # safe_v5: share of the sampled worlds' weight in the completed worlds
+
+
+def world_pairs(worlds):
+    """safe_v5: worlds as (board, weight) pairs (from belief.sample_weighted). A plain board
+    (safe_v4 callers, old tests) weighs 1."""
+    return [world if isinstance(world, tuple) else (world, 1.0) for world in worlds]
+
+
+def equal_weights(pairs):
+    """All weights equal: then risks and values use the safe_v4 arithmetic exactly
+    (count / completed), so opp_model=0 gives bit-identical numbers."""
+    return all(weight == pairs[0][1] for _, weight in pairs)
+
+
+def completed_share(pairs, done):
+    total = sum(weight for _, weight in pairs)
+    return sum(weight for _, weight in pairs[:done]) / total if total > 0 else 0.0
+
+
+def repeated(worlds):
+    """safe_v5: True if a board object appears more than once (belief.sample_weighted's draws
+    with unequal weights). safe_v4's samples never repeat a board."""
+    boards = [board for board, _ in world_pairs(worlds)]
+    return len({id(board) for board in boards}) < len(boards)
+
+
+class Search:
+    """Caches live for one decision; only private copies of belief boards are pushed.
+
+    reuse (safe_v5): worlds may repeat (weighted draws); a repeated world is risk-checked and
+    searched only once per decision and its results are counted again. Off: the safe_v4 code."""
+
+    def __init__(self, deadline, weights, values, reuse=False):
+        self.deadline = deadline
+        self.weights = weights
+        self.values = values
+        self.reuse = reuse
+        self.nodes = 0
+        self.move_cache = {}
+        self.value_cache = {}
+        self.world_cache = {}  # reuse: (world key, move) -> finished world_value
+        self.risk_cache = {}   # reuse: (world key, moves) -> finished risk row, shared by risk passes
+        self.root = None  # (side, balance) of the current world's root, for rel_eval
+
+    def check_time(self):
+        if time.monotonic() >= self.deadline:
+            raise SearchExpired
+
+    @staticmethod
+    def key(board):
+        # Raw EP is safe for caching. Do not use orthodox legal-EP/check rules.
+        return (board.pawns, board.knights, board.bishops, board.rooks,
+                board.queens, board.kings, board.occupied_co[chess.WHITE],
+                board.turn, board.castling_rights, board.ep_square,
+                board.halfmove_clock, board.promoted)
+
+    def capture_order(self, board, move):
+        victim = board.piece_type_at(move.to_square)
+        if victim == chess.KING:
+            return (float('inf'), 0)
+        # EP has an empty destination. Promotion also changes the material gain.
+        gain = self.values[victim] if victim else int(board.is_en_passant(move))
+        if move.promotion:
+            gain += self.values[move.promotion] - self.values[chess.PAWN]
+        return (gain, -self.values[board.piece_type_at(move.from_square)])
+
+    def moves(self, board, captures=False):
+        key = (self.key(board), captures)
+        if key not in self.move_cache:
+            generator = (board.generate_pseudo_legal_captures() if captures
+                         else board.generate_pseudo_legal_moves())
+            self.move_cache[key] = tuple(sorted(
+                generator, key=lambda move: self.capture_order(board, move), reverse=True))
+        return self.move_cache[key]
+
+    @staticmethod
+    def terminal(board):
+        """Score from the side-to-move's view, with arena terminal priority."""
+        if board.king(board.turn) is None:
+            return -1.0
+        enemy_king = board.king(not board.turn)
+        if enemy_king is None or board.is_attacked_by(board.turn, enemy_king):
+            return 1.0  # Arena ends as soon as the player to move can take the king.
+        if board.halfmove_clock >= 100:
+            return 0.0
+        return None
+
+    def balance(self, board):
+        """Material (pawns) from the side to move's view, plus eval_v2 terms if on."""
+        if self.weights.get('eval_v2', 0):
+            from leaf import balance
+            return balance(board, self.values, self.weights)
+        return sum(value * (chess.popcount(board.pieces_mask(pt, board.turn))
+                            - chess.popcount(board.pieces_mask(pt, not board.turn)))
+                   for pt, value in self.values.items() if value)
+
+    def material(self, board):
+        scale = max(0.001, self.weights['pimc_scale'])
+        balance = self.balance(board)
+        if self.weights.get('rel_eval', 0) and self.root is not None:
+            # Score the CHANGE since this world's root, so PIMC still tells moves
+            # apart when material is already lopsided. King capture stays +/-1.
+            side, root_balance = self.root
+            reference = root_balance if board.turn == side else -root_balance
+            return 0.9 * math.tanh((balance - reference) / scale)
+        return math.tanh(balance / scale)
+
+    def quiescence(self, board, depth, alpha=-1.0, beta=1.0, evasions=None):
+        """Capture-only negamax, MVV-LVA, with stand pat and a hard depth cap.
+
+        q_evasions > 0: if the side to move has its king attacked, standing pat
+        would let the king be captured, so every move is searched instead (at
+        most q_evasions times per line). This sees mates and forks after checks.
+        """
+        if evasions is None:
+            evasions = int(self.weights.get('q_evasions', 0))
+        self.check_time()
+        self.nodes += 1
+        terminal = self.terminal(board)
+        if terminal is not None:
+            return terminal
+        root = self.root[1] if (self.weights.get('rel_eval', 0) and self.root) else None
+        key = (self.key(board), depth, evasions, root)
+        original_alpha, original_beta = alpha, beta
+        cached = self.value_cache.get(key)
+        if cached is not None:
+            value, bound = cached
+            if bound == 'exact':
+                return value
+            if bound == 'lower':
+                alpha = max(alpha, value)
+            else:
+                beta = min(beta, value)
+            if alpha >= beta:
+                return value
+
+        # No legal move is a loss in FOW. This also applies at the horizon.
+        captures = self.moves(board, captures=True)
+        if not captures and not self.moves(board):
+            return -1.0
+        king = board.king(board.turn)
+        if evasions > 0 and king is not None and board.is_attacked_by(not board.turn, king):
+            # Our king is attacked: no stand pat. A move that leaves it attacked
+            # loses at the child (terminal), so "no escape" scores -1.
+            best = -1.0
+            alpha = max(alpha, best)
+            for move in self.moves(board):
+                self.check_time()
+                board.push(move)
+                try:
+                    value = -self.quiescence(board, depth, -beta, -alpha, evasions - 1)
+                finally:
+                    board.pop()
+                best = max(best, value)
+                alpha = max(alpha, best)
+                if alpha >= beta:
+                    break
+            bound = ('upper' if best <= original_alpha else
+                     'lower' if best >= original_beta else 'exact')
+            self.value_cache[key] = (best, bound)
+            return best
+        best = self.material(board)
+        if depth <= 0:
+            return best
+        if best < beta:
+            alpha = max(alpha, best)
+            for move in captures:
+                self.check_time()
+                board.push(move)
+                try:
+                    value = -self.quiescence(board, depth - 1, -beta, -alpha, evasions)
+                finally:
+                    board.pop()
+                best = max(best, value)
+                alpha = max(alpha, best)
+                if alpha >= beta:
+                    break
+        bound = ('upper' if best <= original_alpha else
+                 'lower' if best >= original_beta else 'exact')
+        self.value_cache[key] = (best, bound)
+        return best
+
+    def world_value(self, board, move):
+        """Our move -> opponent's best full-information reply -> capture search."""
+        self.check_time()
+        if not board.is_pseudo_legal(move):
+            return -1.0  # An inconsistent particle must never be pushed illegally.
+        if self.weights.get('rel_eval', 0):
+            self.root = (board.turn, self.balance(board))
+        board.push(move)
+        try:
+            terminal = self.terminal(board)
+            if terminal is not None:
+                return -terminal  # Now it is the opponent's turn.
+            replies = self.moves(board)
+            if not replies:
+                return 1.0
+            best = 1.0
+            for reply in replies:
+                self.check_time()
+                board.push(reply)
+                try:
+                    value = self.quiescence(board, max(0, int(self.weights['pimc_depth'])),
+                                            -1.0, best)
+                finally:
+                    board.pop()
+                best = min(best, value)
+                if best <= -1.0:
+                    break
+            return best
+        finally:
+            board.pop()
+
+    def world_row(self, world, moves):
+        """{move: world_value} for one world, searched on a private copy. With reuse, values
+        finished earlier in this decision for the same position are taken from world_cache
+        (world_value depends only on the position and the move)."""
+        if not self.reuse:
+            board = world.copy(stack=False)
+            return {move: self.world_value(board, move) for move in moves}
+        key, board, row = self.key(world), None, {}
+        for move in moves:
+            value = self.world_cache.get((key, move))
+            if value is None:
+                if board is None:
+                    board = world.copy(stack=False)
+                value = self.world_value(board, move)
+                self.world_cache[(key, move)] = value
+            row[move] = value
+        return row
+
+    def risk_row(self, world, moves, side):
+        """{move: 1 if our king can be taken after it in this world, else 0}."""
+        board = world.copy(stack=False)
+        row = {}
+        for move in moves:
+            self.check_time()
+            if not board.is_pseudo_legal(move):
+                row[move] = 1
+                continue
+            board.push(move)
+            try:
+                king = board.king(side)
+                # Taking their king wins even if ours is exposed.
+                row[move] = int(board.king(not side) is not None and
+                                (king is None or board.is_attacked_by(not side, king)))
+            finally:
+                board.pop()
+        return row
+
+    def risks(self, moves, worlds, side):
+        """Complete world rounds; all legal moves get the same risk sample.
+
+        safe_v5: worlds are (board, weight) pairs; risk = weighted share of the COMPLETED
+        worlds in which our king can be taken (equal weights: count / completed, as in v4).
+        With reuse, a repeated world is checked once and its row counted again; the rows are
+        kept for the whole decision, so a second risk pass (bot.risk_check) only checks boards
+        the first pass did not see."""
+        pairs = world_pairs(worlds)
+        uniform = equal_weights(pairs)
+        counts = dict.fromkeys(moves, 0)
+        weighted = dict.fromkeys(moves, 0.0)
+        mass = 0.0
+        completed = 0
+        rows = self.risk_cache
+        moves_key = tuple(moves) if self.reuse else None
+        try:
+            for world, weight in pairs:
+                self.check_time()
+                key = (self.key(world), moves_key) if self.reuse else None
+                row = rows.get(key) if self.reuse else None
+                if row is None:
+                    row = self.risk_row(world, moves, side)
+                    if self.reuse:
+                        rows[key] = row
+                for move, risk in row.items():
+                    counts[move] += risk
+                    if risk:
+                        weighted[move] += weight
+                mass += weight
+                completed += 1
+        except SearchExpired:
+            pass
+        if not completed:
+            return {}, completed
+        if uniform or not mass > 0:
+            return {move: count / completed for move, count in counts.items()}, completed
+        return {move: weighted[move] / mass for move in moves}, completed
+
+    def evaluate(self, moves, worlds, risks, risk_worlds):
+        """Only commit a world when every candidate's reply search has finished.
+
+        Partial minimizations are optimistic; partial candidate rounds would give
+        different moves different world samples. Neither enters the final score.
+
+        safe_v5: (board, weight) worlds; the mean part is the weighted mean over the
+        completed worlds, the min part stays the plain minimum over them. With reuse, a
+        repeated world (weighted draws) is searched once and counted once per draw.
+        """
+        pairs = world_pairs(worlds)
+        uniform = equal_weights(pairs)
+        result = Result({}, risks, risk_worlds=risk_worlds)
+        totals, minima = dict.fromkeys(moves, 0.0), dict.fromkeys(moves, 1.0)
+        mass = 0.0
+        try:
+            for world, weight in pairs:
+                self.check_time()
+                row = self.world_row(world, moves)
+                for move, value in row.items():
+                    totals[move] += value if uniform else weight * value
+                    minima[move] = min(minima[move], value)
+                mass += weight
+                result.worlds += 1
+        except SearchExpired:
+            result.expired = True
+        if result.worlds:
+            mean_weight = self.weights['pimc_mean']
+            denominator = result.worlds if uniform or not mass > 0 else mass
+            result.values = {move: mean_weight * totals[move] / denominator
+                            + (1 - mean_weight) * minima[move] for move in moves}
+        result.mass = completed_share(pairs, result.worlds)
+        result.nodes = self.nodes
+        return result
