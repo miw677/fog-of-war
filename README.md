@@ -41,6 +41,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v07](versions/justin_v07) | 2026-11-18 | v6 + penalty for risky queen captures; stop knights shuffling and going to the edge | none (offline decision bench only: +0.0033, CI -0.0006..+0.0072) | building block for v8 (match A411 was switched to v8) |
 | [justin_v08](versions/justin_v08) | 2026-11-19 | v7 + similar capture-risk penalty for rooks, knights and bishops | vs v6, 400 games: 54.2% (50.1-58.4), +30 Elo (+1..+59) | new best (CI above 50%); never uploaded |
 | [justin_v09](versions/justin_v09) | 2026-11-19 | v8 + when no move looks safe, weigh risk against move value | vs v8, 400 games: 51.1% (46.9-55.3), +8 Elo (-21..+37) | met its upload rule ('no worse'); never uploaded |
+| [justin_v10](versions/justin_v10) | 2026-11-19 | v9 + new repetition rule: draw penalty grows with the chance of repeating | vs v9, 400 games: 47.5% (43.5-51.5), -17 Elo (-46..+11) | not adopted (-17 Elo; design bug); v13 went back to v9's rule |
 <!-- TIMELINE END -->
 
 ## What the folders contain
