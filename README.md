@@ -39,6 +39,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v05](versions/justin_v05) | 2026-11-18 | v4 + belief boards weighted by an opponent model learned from arena games | vs v4, 400 games (200 at 82+0.9, 200 at 180+2): 54.1% (49.9-58.3), ~+29 Elo (0..+58) | met its upload rule; ZIP ready but never uploaded |
 | [justin_v06](versions/justin_v06) | 2026-11-18 | v5 + search knows checks from unseen squares are sometimes missed, by both sides | vs v5, 400 games: 52.0% (47.8-56.2), ~+14 Elo (-16..+44) | met its upload rule (score >= 50%); never uploaded |
 | [justin_v07](versions/justin_v07) | 2026-11-18 | v6 + penalty for risky queen captures; stop knights shuffling and going to the edge | none (offline decision bench only: +0.0033, CI -0.0006..+0.0072) | building block for v8 (match A411 was switched to v8) |
+| [justin_v08](versions/justin_v08) | 2026-11-19 | v7 + similar capture-risk penalty for rooks, knights and bishops | vs v6, 400 games: 54.2% (50.1-58.4), +30 Elo (+1..+59) | new best (CI above 50%); never uploaded |
 <!-- TIMELINE END -->
 
 ## What the folders contain
