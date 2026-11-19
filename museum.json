@@ -175,6 +175,23 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 11,
+      "name": "justin_v11",
+      "source": "bots/safe_v11",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-19T14:07:37-05:00",
+      "idea": "v10 + separate miss rates for quiet and capturing hidden checks",
+      "test": "none (no match of its own; tested only inside v13)",
+      "verdict": "building block for v12 and v13",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }
