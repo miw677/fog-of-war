@@ -105,6 +105,23 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 7,
+      "name": "justin_v07",
+      "source": "bots/safe_v7",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-18T20:45:09-05:00",
+      "idea": "v6 + penalty for risky queen captures; stop knights shuffling and going to the edge",
+      "test": "none (offline decision bench only: +0.0033, CI -0.0006..+0.0072)",
+      "verdict": "building block for v8 (match A411 was switched to v8)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }
