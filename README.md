@@ -44,6 +44,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v10](versions/justin_v10) | 2026-11-19 | v9 + new repetition rule: draw penalty grows with the chance of repeating | vs v9, 400 games: 47.5% (43.5-51.5), -17 Elo (-46..+11) | not adopted (-17 Elo; design bug); v13 went back to v9's rule |
 | [justin_v11](versions/justin_v11) | 2026-11-19 | v10 + separate miss rates for quiet and capturing hidden checks | none (no match of its own; tested only inside v13) | building block for v12 and v13 |
 | [justin_v12](versions/justin_v12) | 2026-11-19 | v11 + guessed boards searched in two worker processes (both CPU cores) | none (no match of its own; tested only inside v13) | building block for v13 |
+| [justin_v13](versions/justin_v13) | 2026-11-19 | v12 + exact speed-ups (same moves, faster); repetition rule back to v9's | vs v9, 400 games: 51.1% (47.2-55.1), +8 Elo (-20..+35); later vs v4, 400 games: 57.5% (53.3-61.7), +53 Elo (+23..+83) | new best; uploaded as arena v17; arena: v17: about 62 games, 27W 5D 30L = 47.6%, performance ~1439 |
 <!-- TIMELINE END -->
 
 ## What the folders contain
