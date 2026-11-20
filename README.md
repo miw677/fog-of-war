@@ -43,6 +43,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v09](versions/justin_v09) | 2026-11-19 | v8 + when no move looks safe, weigh risk against move value | vs v8, 400 games: 51.1% (46.9-55.3), +8 Elo (-21..+37) | met its upload rule ('no worse'); never uploaded |
 | [justin_v10](versions/justin_v10) | 2026-11-19 | v9 + new repetition rule: draw penalty grows with the chance of repeating | vs v9, 400 games: 47.5% (43.5-51.5), -17 Elo (-46..+11) | not adopted (-17 Elo; design bug); v13 went back to v9's rule |
 | [justin_v11](versions/justin_v11) | 2026-11-19 | v10 + separate miss rates for quiet and capturing hidden checks | none (no match of its own; tested only inside v13) | building block for v12 and v13 |
+| [justin_v12](versions/justin_v12) | 2026-11-19 | v11 + guessed boards searched in two worker processes (both CPU cores) | none (no match of its own; tested only inside v13) | building block for v13 |
 <!-- TIMELINE END -->
 
 ## What the folders contain

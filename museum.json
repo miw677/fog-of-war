@@ -192,6 +192,23 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 12,
+      "name": "justin_v12",
+      "source": "bots/safe_v12",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-19T19:37:25-05:00",
+      "idea": "v11 + guessed boards searched in two worker processes (both CPU cores)",
+      "test": "none (no match of its own; tested only inside v13)",
+      "verdict": "building block for v13",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }
