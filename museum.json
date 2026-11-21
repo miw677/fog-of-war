@@ -278,6 +278,23 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 17,
+      "name": "justin_v17",
+      "source": "bots/safe_v17",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-21T15:07:28-05:00",
+      "idea": "v16 + bonus for actually giving a hidden check",
+      "test": "none (offline screen on 4124 arena positions: net effect negative for every weight)",
+      "verdict": "not adopted (failed the offline screen; no match)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }

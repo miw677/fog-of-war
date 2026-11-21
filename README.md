@@ -48,6 +48,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v14](versions/justin_v14) | 2026-11-19 | v13 + fixed repetition penalty, based on our material lead | with more clock use, vs v13, 400 games: 49.6% (45.6-53.7), -3 Elo (-31..+25) | not adopted (-3 Elo, CI -31..+25) |
 | [justin_v15](versions/justin_v15) | 2026-11-20 | v13 + search scores that depend on the current material lead (switch, off) | none (offline bench: 25 scoring settings, none better) | never used (switch left off, plays as v13) |
 | [justin_v16](versions/justin_v16) | 2026-11-20 | v13 + bonus for moves that set up a hidden check next turn | vs v13, 400 games each: weight 0.5 51.8% (47.7-55.8), +12 Elo (-16..+40); weight 1.0 50.0% (46.0-54.0) | not adopted (mechanism checks failed; 800 games pooled 50.9%) |
+| [justin_v17](versions/justin_v17) | 2026-11-21 | v16 + bonus for actually giving a hidden check | none (offline screen on 4124 arena positions: net effect negative for every weight) | not adopted (failed the offline screen; no match) |
 <!-- TIMELINE END -->
 
 ## What the folders contain
