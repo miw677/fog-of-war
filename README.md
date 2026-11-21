@@ -46,6 +46,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v12](versions/justin_v12) | 2026-11-19 | v11 + guessed boards searched in two worker processes (both CPU cores) | none (no match of its own; tested only inside v13) | building block for v13 |
 | [justin_v13](versions/justin_v13) | 2026-11-19 | v12 + exact speed-ups (same moves, faster); repetition rule back to v9's | vs v9, 400 games: 51.1% (47.2-55.1), +8 Elo (-20..+35); later vs v4, 400 games: 57.5% (53.3-61.7), +53 Elo (+23..+83) | new best; uploaded as arena v17; arena: v17: about 62 games, 27W 5D 30L = 47.6%, performance ~1439 |
 | [justin_v14](versions/justin_v14) | 2026-11-19 | v13 + fixed repetition penalty, based on our material lead | with more clock use, vs v13, 400 games: 49.6% (45.6-53.7), -3 Elo (-31..+25) | not adopted (-3 Elo, CI -31..+25) |
+| [justin_v15](versions/justin_v15) | 2026-11-20 | v13 + search scores that depend on the current material lead (switch, off) | none (offline bench: 25 scoring settings, none better) | never used (switch left off, plays as v13) |
 <!-- TIMELINE END -->
 
 ## What the folders contain

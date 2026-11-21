@@ -244,6 +244,23 @@
         "test_belief.py",
         "test_bot.py"
       ]
+    },
+    {
+      "num": 15,
+      "name": "justin_v15",
+      "source": "bots/safe_v15",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-20T19:37:18-05:00",
+      "idea": "v13 + search scores that depend on the current material lead (switch, off)",
+      "test": "none (offline bench: 25 scoring settings, none better)",
+      "verdict": "never used (switch left off, plays as v13)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py"
+      ]
     }
   ]
 }
