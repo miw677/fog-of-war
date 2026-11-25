@@ -334,6 +334,25 @@
         "test_bot.py",
         "test_v19.py"
       ]
+    },
+    {
+      "num": 20,
+      "name": "justin_v20",
+      "source": "bots/safe_v20",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-25T14:57:51-05:00",
+      "idea": "v13 + position terms for quiet moves: piece-square tables, castling rights, no early queen/rook",
+      "test": "vs v13, 400 games: 54.6% (50.7-58.5), ~+32 Elo",
+      "verdict": "new best; uploaded as arena v18",
+      "arena": "v18: 66 games, 30W 2D 34L = 47.0% (35.4-58.8), performance ~1470; last note: 80 games, 43.8% (33.4-54.7), performance ~1450; final total unclear",
+      "zip_sha256": "334254bc04bd255bb4cc5bb98c83c72111b0054780a9eea6397ff4612a6a45d5",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py"
+      ]
     }
   ]
 }

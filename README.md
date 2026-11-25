@@ -51,6 +51,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v17](versions/justin_v17) | 2026-11-21 | v16 + bonus for actually giving a hidden check | none (offline screen on 4124 arena positions: net effect negative for every weight) | not adopted (failed the offline screen; no match) |
 | [justin_v18](versions/justin_v18) | 2026-11-22 | v13 with 1000 belief particles instead of 300 | vs v13, 400 games: 48.1% (44.1-52.1), -13 Elo (-41..+15) | not adopted (-13 Elo; slower belief took time from the search) |
 | [justin_v19](versions/justin_v19) | 2026-11-25 | v13 + capture-risk penalty calibrated on arena data (grab_calib) | offline only: test set +0.0017 (CI -0.0002..+0.0036); extra check on 328 new arena games +0.0003 (CI -0.0016..+0.0022) | not adopted (failed the offline check); folder deleted, rebuilt here from the saved patch |
+| [justin_v20](versions/justin_v20) | 2026-11-25 | v13 + position terms for quiet moves: piece-square tables, castling rights, no early queen/rook | vs v13, 400 games: 54.6% (50.7-58.5), ~+32 Elo | new best; uploaded as arena v18; arena: v18: 66 games, 30W 2D 34L = 47.0% (35.4-58.8), performance ~1470; last note: 80 games, 43.8% (33.4-54.7), performance ~1450; final total unclear |
 <!-- TIMELINE END -->
 
 ## What the folders contain
