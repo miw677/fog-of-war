@@ -313,6 +313,27 @@
         "test_bot.py",
         "test_v18.py"
       ]
+    },
+    {
+      "num": 19,
+      "name": "justin_v19",
+      "source": "bots/safe_v13",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-25T12:44:20-05:00",
+      "idea": "v13 + capture-risk penalty calibrated on arena data (grab_calib)",
+      "test": "offline only: test set +0.0017 (CI -0.0002..+0.0036); extra check on 328 new arena games +0.0003 (CI -0.0016..+0.0022)",
+      "verdict": "not adopted (failed the offline check); folder deleted, rebuilt here from the saved patch",
+      "arena": "",
+      "patch": "logs/task429_safe_v19.patch",
+      "patch_strip": 2,
+      "patch_sha256": "528b0e6f5968c0938c9fe3e4a205b49229663218147fe3c90740780e40542dd1",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v19.py"
+      ]
     }
   ]
 }

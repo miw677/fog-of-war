@@ -50,6 +50,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v16](versions/justin_v16) | 2026-11-20 | v13 + bonus for moves that set up a hidden check next turn | vs v13, 400 games each: weight 0.5 51.8% (47.7-55.8), +12 Elo (-16..+40); weight 1.0 50.0% (46.0-54.0) | not adopted (mechanism checks failed; 800 games pooled 50.9%) |
 | [justin_v17](versions/justin_v17) | 2026-11-21 | v16 + bonus for actually giving a hidden check | none (offline screen on 4124 arena positions: net effect negative for every weight) | not adopted (failed the offline screen; no match) |
 | [justin_v18](versions/justin_v18) | 2026-11-22 | v13 with 1000 belief particles instead of 300 | vs v13, 400 games: 48.1% (44.1-52.1), -13 Elo (-41..+15) | not adopted (-13 Elo; slower belief took time from the search) |
+| [justin_v19](versions/justin_v19) | 2026-11-25 | v13 + capture-risk penalty calibrated on arena data (grab_calib) | offline only: test set +0.0017 (CI -0.0002..+0.0036); extra check on 328 new arena games +0.0003 (CI -0.0016..+0.0022) | not adopted (failed the offline check); folder deleted, rebuilt here from the saved patch |
 <!-- TIMELINE END -->
 
 ## What the folders contain
