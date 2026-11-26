@@ -353,6 +353,25 @@
         "test_bot.py",
         "test_v20.py"
       ]
+    },
+    {
+      "num": 21,
+      "name": "justin_v21",
+      "source": "bots/safe_v21",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-25T23:25:59-05:00",
+      "idea": "v20 + penalty for leaving our pieces undefended",
+      "test": "vs v20, 400 games: 47.5% (43.8-51.2), ~-17 Elo (-44..+9)",
+      "verdict": "not adopted (-17 Elo, CI -44..+9)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v21.py"
+      ]
     }
   ]
 }
