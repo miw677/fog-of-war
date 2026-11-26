@@ -392,6 +392,26 @@
         "test_v21.py",
         "test_v22.py"
       ]
+    },
+    {
+      "num": 23,
+      "name": "justin_v23",
+      "source": "bots/safe_v23",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-26T07:11:37-05:00",
+      "idea": "v20 + penalty for pawn moves that weaken our king's pawn shield",
+      "test": "vs v20, 400 games: 53.0% (49.2-56.8), ~+21 Elo (-6..+48)",
+      "verdict": "adopted by rule (b) (score >= 50%, 58% fewer shield-breaking pawn moves); uploaded as arena v19",
+      "arena": "v19: 8 games, 4W 1D 3L, performance ~1530 (last note); replaced by v20 after 'a dozen or so' games; final record unclear",
+      "zip_sha256": "ccfcc3a75ce1858b249b008585c239ffe81700941d1ae03f7723eec3d3e1f5e7",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py"
+      ]
     }
   ]
 }
