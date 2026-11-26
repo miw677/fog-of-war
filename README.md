@@ -55,6 +55,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v21](versions/justin_v21) | 2026-11-25 | v20 + penalty for leaving our pieces undefended | vs v20, 400 games: 47.5% (43.8-51.2), ~-17 Elo (-44..+9) | not adopted (-17 Elo, CI -44..+9) |
 | [justin_v22](versions/justin_v22) | 2026-11-26 | v21 (loose-piece term off) + passed-pawn bonuses in search and rules | none (stopped at a screen: 13.1% of key choices changed, 20% needed) | not adopted (stopped before a match) |
 | [justin_v23](versions/justin_v23) | 2026-11-26 | v20 + penalty for pawn moves that weaken our king's pawn shield | vs v20, 400 games: 53.0% (49.2-56.8), ~+21 Elo (-6..+48) | adopted by rule (b) (score >= 50%, 58% fewer shield-breaking pawn moves); uploaded as arena v19; arena: v19: 8 games, 4W 1D 3L, performance ~1530 (last note); replaced by v20 after 'a dozen or so' games; final record unclear |
+| [justin_v24](versions/justin_v24) | 2026-11-26 | v20 + search rewritten in C++ (much faster), looking two half-moves deeper | none (building block) | building block: the same change went onto v23 as v25 |
 <!-- TIMELINE END -->
 
 ## What the folders contain
