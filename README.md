@@ -56,6 +56,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v22](versions/justin_v22) | 2026-11-26 | v21 (loose-piece term off) + passed-pawn bonuses in search and rules | none (stopped at a screen: 13.1% of key choices changed, 20% needed) | not adopted (stopped before a match) |
 | [justin_v23](versions/justin_v23) | 2026-11-26 | v20 + penalty for pawn moves that weaken our king's pawn shield | vs v20, 400 games: 53.0% (49.2-56.8), ~+21 Elo (-6..+48) | adopted by rule (b) (score >= 50%, 58% fewer shield-breaking pawn moves); uploaded as arena v19; arena: v19: 8 games, 4W 1D 3L, performance ~1530 (last note); replaced by v20 after 'a dozen or so' games; final record unclear |
 | [justin_v24](versions/justin_v24) | 2026-11-26 | v20 + search rewritten in C++ (much faster), looking two half-moves deeper | none (building block) | building block: the same change went onto v23 as v25 |
+| [justin_v25](versions/justin_v25) | 2026-11-26 | v23 + the C++ search from v24 (faster, two half-moves deeper) | vs v23, 400 games: 54.6% (50.7-58.6), ~+32 Elo | new best; uploaded as arena v20; arena: v20: 62 games, 32W 3D 27L = 54.0% (41.8-65.8), performance ~1546 when a teammate's v21 replaced it; it played again from 11/27 ~15:35 until v22, so its final total is unclear |
 <!-- TIMELINE END -->
 
 ## What the folders contain
