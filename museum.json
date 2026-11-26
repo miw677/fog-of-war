@@ -372,6 +372,26 @@
         "test_v20.py",
         "test_v21.py"
       ]
+    },
+    {
+      "num": 22,
+      "name": "justin_v22",
+      "source": "bots/safe_v22",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-26T06:50:36-05:00",
+      "idea": "v21 (loose-piece term off) + passed-pawn bonuses in search and rules",
+      "test": "none (stopped at a screen: 13.1% of key choices changed, 20% needed)",
+      "verdict": "not adopted (stopped before a match)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v21.py",
+        "test_v22.py"
+      ]
     }
   ]
 }
