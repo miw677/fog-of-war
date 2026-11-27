@@ -61,6 +61,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v27](versions/justin_v27) | 2026-11-26 | v26 + extra depth only for the top 3 candidate moves | none (task skipped) | never tested (task 4.36 skipped after v26 failed) |
 | [justin_v28](versions/justin_v28) | 2026-11-27 | v25 + penalty for moves that let the opponent give a hidden check | weight 1 vs v25, 400 games: 53.0% (49.0-57.0), ~+21 Elo (-7..+49) | not adopted (CI lower bound 49.0%, rule needs > 50%) |
 | [justin_v29](versions/justin_v29) | 2026-11-27 | v28 + search rewards seeing more squares than the opponent | none (failed the offline no-harm check, -0.00103; no match) | not adopted (stopped at the offline check) |
+| [justin_v30](versions/justin_v30) | 2026-11-27 | v29 + search penalty for hidden enemy pieces aiming at our king's area | with v28's term on, vs v25, 400 games: 49.5% (45.5-53.5), ~-3 Elo | not adopted (~-3 Elo) |
 <!-- TIMELINE END -->
 
 ## What the folders contain
