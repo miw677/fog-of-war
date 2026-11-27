@@ -561,6 +561,31 @@
         "test_v29.py",
         "test_v30.py"
       ]
+    },
+    {
+      "num": 31,
+      "name": "justin_v31",
+      "source": "bots/safe_v31",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-27T14:41:29-05:00",
+      "idea": "v30 code (v28-v30 terms off) + move hints from a network copying the #1 team",
+      "test": "vs v25, 400 games: 62.9% (59.0-66.8), ~+92 Elo (+63..+121)",
+      "verdict": "new best (~+92 Elo); uploaded as arena v22",
+      "arena": "v22 (final): 64 games, 37W 3D 24L = 60.2%, performance ~1619",
+      "zip_sha256": "810ff5e89c89f29914494828e0e7b462a4121f375883dc4e903bb6452a1c5376",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py"
+      ]
     }
   ]
 }
