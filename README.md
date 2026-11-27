@@ -59,6 +59,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v25](versions/justin_v25) | 2026-11-26 | v23 + the C++ search from v24 (faster, two half-moves deeper) | vs v23, 400 games: 54.6% (50.7-58.6), ~+32 Elo | new best; uploaded as arena v20; arena: v20: 62 games, 32W 3D 27L = 54.0% (41.8-65.8), performance ~1546 when a teammate's v21 replaced it; it played again from 11/27 ~15:35 until v22, so its final total is unclear |
 | [justin_v26](versions/justin_v26) | 2026-11-26 | v25 + when time is left, repeat the search one half-move deeper (max 4) | vs v25, 400 games: 48.1% (43.9-52.3), ~-13 Elo | not adopted (~-13 Elo) |
 | [justin_v27](versions/justin_v27) | 2026-11-26 | v26 + extra depth only for the top 3 candidate moves | none (task skipped) | never tested (task 4.36 skipped after v26 failed) |
+| [justin_v28](versions/justin_v28) | 2026-11-27 | v25 + penalty for moves that let the opponent give a hidden check | weight 1 vs v25, 400 games: 53.0% (49.0-57.0), ~+21 Elo (-7..+49) | not adopted (CI lower bound 49.0%, rule needs > 50%) |
 <!-- TIMELINE END -->
 
 ## What the folders contain

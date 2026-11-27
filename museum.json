@@ -495,6 +495,27 @@
         "test_v26.py",
         "test_v27.py"
       ]
+    },
+    {
+      "num": 28,
+      "name": "justin_v28",
+      "source": "bots/safe_v28",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-27T02:18:06-05:00",
+      "idea": "v25 + penalty for moves that let the opponent give a hidden check",
+      "test": "weight 1 vs v25, 400 games: 53.0% (49.0-57.0), ~+21 Elo (-7..+49)",
+      "verdict": "not adopted (CI lower bound 49.0%, rule needs > 50%)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py"
+      ]
     }
   ]
 }
