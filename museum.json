@@ -610,6 +610,32 @@
         "test_v30.py",
         "test_v31.py"
       ]
+    },
+    {
+      "num": 33,
+      "name": "justin_v33",
+      "source": "bots/safe_v33",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-28T04:46:45-05:00",
+      "idea": "v32 + the champion network also predicts opponent moves inside the belief",
+      "test": "vs v25, 400 games: 69.0% (65.4-72.6); paired vs v31: +6.1 points (+0.8..+11.4)",
+      "verdict": "new best; uploaded as arena v23",
+      "arena": "v23 (final): 24 games, 19W 0D 5L = 79.2%, performance ~1755",
+      "zip_sha256": "9dcc6ddd4b5eeb7a2273f8b419bce84dd502c9286b425cb148a0ed634d95ff5e",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py"
+      ]
     }
   ]
 }
