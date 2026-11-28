@@ -636,6 +636,33 @@
         "test_v31.py",
         "test_v33.py"
       ]
+    },
+    {
+      "num": 34,
+      "name": "justin_v34",
+      "source": "bots/safe_v34",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-28T11:23:06-05:00",
+      "idea": "v33 + opponent network: the champion network retrained on its opponents' moves",
+      "test": "vs v25, 400 games: 70.6% (67.2-74.1); paired vs v33: +1.6 points (-3.1..+6.4)",
+      "verdict": "met the 'no worse' rule; ZIP checked but never uploaded (v35 chosen)",
+      "arena": "",
+      "zip_sha256": "a74fe0b4ed9ae5a15f7a4ad75bb552f78fabd81209f6a3f8707bdb6344775ab8",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py"
+      ]
     }
   ]
 }

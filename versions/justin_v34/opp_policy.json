@@ -1,0 +1,165 @@
+{
+ "onnx": "policy.onnx",
+ "created": "2026-11-28T11:19:33",
+ "opset": 17,
+ "input": "planes float32 (batch, 23, 8, 8), values in [0, 1]",
+ "outputs": {
+  "policy": "float32 (batch, 4096) raw logits, index from * 64 + to (mover-oriented); mask them to the legal moves before use",
+  "value": "float32 (batch, 1), expected result for the mover in [-1, 1]"
+ },
+ "config": {
+  "in_planes": 23,
+  "channels": 96,
+  "blocks": 6,
+  "policy_dim": 64,
+  "n_moves": 4096,
+  "move_index": "oriented from-square * 64 + oriented to-square (cc_core)",
+  "input_scale": "planes = X / 255, in [0, 1]",
+  "data": "data/opp/pop_v1",
+  "train_samples": 759534,
+  "max_samples": null,
+  "epochs": 3,
+  "batch": 512,
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "value_weight": 0.25,
+  "value_loss": "binary cross-entropy of (value + 1) / 2 vs (z + 1) / 2, from the logit",
+  "warmup_steps": 133,
+  "total_steps": 4449,
+  "seed": 0,
+  "threads": 6,
+  "select": "loss",
+  "init": {
+   "path": "data/cc/gg_v2/run1/model.pt",
+   "sha256": "45fc3b68e848d80eed610b6f168cd9f537cdd6170092980c784d0a6ea7605174",
+   "epoch": 5
+  }
+ },
+ "n_params": 1063849,
+ "epoch": 2,
+ "val": {
+  "n": 41174,
+  "top1": 0.36163598387331813,
+  "top3": 0.597124398892505,
+  "policy_loss": 2.145431639367949,
+  "value_mse": 0.4880850018272302
+ },
+ "test": {
+  "n": 44188,
+  "top1": 0.3688557979541957,
+  "top3": 0.6045985335385172,
+  "policy_loss": 2.124129425101316,
+  "value_mse": 0.5552805003790097,
+  "labels_not_legal": 0
+ },
+ "data_meta": {
+  "format": "opponent-move dataset v1 (see the docstring of tools/opp_dataset.py)",
+  "built_at": "2026-11-28T14:46:50+00:00",
+  "build_seconds": 80.7,
+  "settings": {
+   "team": "Greek Gift",
+   "folders": [
+    "data/arena/bulk/greek-gift",
+    "data/arena/greek-gift"
+   ],
+   "out": "data/opp/pop_v1",
+   "max_games": null,
+   "samples": "every move of the side that is not --team; games vs our team skipped",
+   "our_id": "8b0249be172f48dfadbb0f7b697fc1b7",
+   "encoding": "round(255 * bots/safe_v33/opp_clone.planes(board, ply)), ply = j - 1",
+   "legal": "distinct cc_core.move_index of board.generate_pseudo_legal_moves()",
+   "split_rule": "int(sha1(game id), 16) % 20: 0 -> test, 1 -> val, else train",
+   "x_scale": 255,
+   "n_planes": 23,
+   "decay": 0.9
+  },
+  "cc_core": {
+   "path": "bots/cc_v1/cc_core.py",
+   "sha256": "de46ff4a77c2b35e18dc1b1b304b9992cc2528d8b7ea6d54ec7fd2481fbd9ee1",
+   "referee_sha256": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be",
+   "opp_clone_path": "bots/safe_v33/opp_clone.py",
+   "opp_clone_sha256": "910cecd702e6261dc9676db85c1f63c77c79b38308c9b2bfcac641cf5645bebd",
+   "clone_prior_sha256": "3d05086f671ca8ca135df880a9fd7ad33687168e5f7864aaf270698299fde7ac"
+  },
+  "versions": {
+   "python": "3.14.6",
+   "numpy": "2.3.5",
+   "chess": "1.11.2"
+  },
+  "counts": {
+   "files_listed": 18100,
+   "files_read": 18100,
+   "games_used": 17988,
+   "opponent_sides": {
+    "black": 8994,
+    "white": 8994
+   },
+   "skipped": {
+    "unreadable": 0,
+    "invalid": 0,
+    "duplicate": 100,
+    "no_team": 0,
+    "self_play": 0,
+    "ours": 12,
+    "no_result": 0,
+    "replay_check": 0,
+    "no_moves": 0
+   },
+   "samples": 844896,
+   "mean_legal": 28.808
+  },
+  "splits": {
+   "train": {
+    "file": "train.npz",
+    "games": 16183,
+    "samples": 759534,
+    "mean_legal": 28.808,
+    "outcomes": {
+     "win": 2613,
+     "draw": 875,
+     "loss": 12695
+    }
+   },
+   "val": {
+    "file": "val.npz",
+    "games": 879,
+    "samples": 41174,
+    "mean_legal": 28.833,
+    "outcomes": {
+     "win": 131,
+     "draw": 49,
+     "loss": 699
+    }
+   },
+   "test": {
+    "file": "test.npz",
+    "games": 926,
+    "samples": 44188,
+    "mean_legal": 28.778,
+    "outcomes": {
+     "win": 157,
+     "draw": 49,
+     "loss": 720
+    }
+   }
+  },
+  "code_matches_data": {
+   "sha256": true,
+   "referee_sha256": true
+  }
+ },
+ "check": {
+  "samples": 12,
+  "max_abs_diff": 0.00634765625,
+  "tolerance": 0.001,
+  "rel_tolerance": 1e-05,
+  "real_samples": 8,
+  "worst_ratio": 0.23651123046875
+ },
+ "timing": {
+  "threads": 2,
+  "spinning": false,
+  "runs": 50,
+  "median_ms_one_sample": 0.91
+ }
+}
