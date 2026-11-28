@@ -66,6 +66,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v32](versions/justin_v32) | 2026-11-28 | v31 with version 2 of the champion network (more training data) | vs v31, 400 games: 51.6% (47.5-55.7), ~+11 Elo (-17..+40) | not adopted (gain not proven); base for v33 |
 | [justin_v33](versions/justin_v33) | 2026-11-28 | v32 + the champion network also predicts opponent moves inside the belief | vs v25, 400 games: 69.0% (65.4-72.6); paired vs v31: +6.1 points (+0.8..+11.4) | new best; uploaded as arena v23; arena: v23 (final): 24 games, 19W 0D 5L = 79.2%, performance ~1755 |
 | [justin_v34](versions/justin_v34) | 2026-11-28 | v33 + opponent network: the champion network retrained on its opponents' moves | vs v25, 400 games: 70.6% (67.2-74.1); paired vs v33: +1.6 points (-3.1..+6.4) | met the 'no worse' rule; ZIP checked but never uploaded (v35 chosen) |
+| [justin_v35](versions/justin_v35) | 2026-11-28 | v34 with a retrained opponent network (games of 30 teams we often meet added) | vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1) | chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25; arena: v25 (still live): 38 games, 29W 1D 8L = 77.6%, performance ~1653 at 2026-11-29 20:27 EST |
 <!-- TIMELINE END -->
 
 ## What the folders contain

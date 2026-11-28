@@ -663,6 +663,34 @@
         "test_v33.py",
         "test_v34.py"
       ]
+    },
+    {
+      "num": 35,
+      "name": "justin_v35",
+      "source": "bots/safe_v35",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-28T17:56:48-05:00",
+      "idea": "v34 with a retrained opponent network (games of 30 teams we often meet added)",
+      "test": "vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1)",
+      "verdict": "chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25",
+      "arena": "v25 (still live): 38 games, 29W 1D 8L = 77.6%, performance ~1653 at 2026-11-29 20:27 EST",
+      "zip_sha256": "86561a29799cefc43abbfe37f18161f7ee2b6b5114b8a0bc85427a0aaea71490",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py"
+      ]
     }
   ]
 }
