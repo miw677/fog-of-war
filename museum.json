@@ -586,6 +586,30 @@
         "test_v30.py",
         "test_v31.py"
       ]
+    },
+    {
+      "num": 32,
+      "name": "justin_v32",
+      "source": "bots/safe_v32",
+      "source_commit": "0216808466b1c8eb3170cc8cf11c3fc01c389ad1",
+      "date": "2026-11-28T04:45:45-05:00",
+      "idea": "v31 with version 2 of the champion network (more training data)",
+      "test": "vs v31, 400 games: 51.6% (47.5-55.7), ~+11 Elo (-17..+40)",
+      "verdict": "not adopted (gain not proven); base for v33",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py"
+      ]
     }
   ]
 }

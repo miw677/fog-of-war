@@ -63,6 +63,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v29](versions/justin_v29) | 2026-11-27 | v28 + search rewards seeing more squares than the opponent | none (failed the offline no-harm check, -0.00103; no match) | not adopted (stopped at the offline check) |
 | [justin_v30](versions/justin_v30) | 2026-11-27 | v29 + search penalty for hidden enemy pieces aiming at our king's area | with v28's term on, vs v25, 400 games: 49.5% (45.5-53.5), ~-3 Elo | not adopted (~-3 Elo) |
 | [justin_v31](versions/justin_v31) | 2026-11-27 | v30 code (v28-v30 terms off) + move hints from a network copying the #1 team | vs v25, 400 games: 62.9% (59.0-66.8), ~+92 Elo (+63..+121) | new best (~+92 Elo); uploaded as arena v22; arena: v22 (final): 64 games, 37W 3D 24L = 60.2%, performance ~1619 |
+| [justin_v32](versions/justin_v32) | 2026-11-28 | v31 with version 2 of the champion network (more training data) | vs v31, 400 games: 51.6% (47.5-55.7), ~+11 Elo (-17..+40) | not adopted (gain not proven); base for v33 |
 <!-- TIMELINE END -->
 
 ## What the folders contain
