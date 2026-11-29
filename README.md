@@ -1,11 +1,12 @@
 # Justin's Fog of War chess bots: the museum
 
-This repo holds every version of the bot that Justin built for the Fog of War chess arena of MIT 6.7980 (team Fogbreakers). It starts with the first rule-based bot and ends with the bot in the arena today. Each version has its own folder.
+This repo holds every version of the bot that Justin built for the Fog of War chess arena of MIT 6.7980 (team Fogbreakers). It starts with the first rule-based bot (2026-11-16) and ends with the last version (2026-12-09). Each version has its own folder.
 
-- **In the arena now:** [justin_v35](versions/justin_v35) (arena version v25, active since 2026-11-29, 10:53 EST).
-- **Versions:** justin_v01 to justin_v35. Ten of them played in the arena. Most of the others were careful experiments that did not pass their test rules, which we wrote down before each test.
+- **Final arena bot:** [justin_v35](versions/justin_v35) (arena version v25). It went live on 2026-11-29 and played 1,338 games, more than any other version of the team. The later versions did not clearly beat it, so it was back in the arena at the end.
+- **Versions:** justin_v01 to justin_v42. Twelve of them played in the arena. Most of the others were careful experiments that did not pass their test rules, which we wrote down before each test.
 - **v19:** it failed an offline check, and its folder was deleted during development. justin_v19 is rebuilt from the patch we kept.
-- **Languages:** Python 3. A C++ search core was added in v24, and ONNX neural networks in v31.
+- **v39:** it was planned but never built, because its first offline check failed. There is no justin_v39.
+- **Languages:** Python 3. A C++ search core was added in v24, ONNX neural networks in v31, and the Stockfish 19 chess engine (C++, GPL v3) in v41.
 
 ## How the bot grew
 
@@ -22,8 +23,16 @@ This repo holds every version of the bot that Justin built for the Fog of War ch
    - v24 and v25: the search rewritten in C++. Arena v20.
 5. **Learning from the champion (v31 to v35, 11/27 to 11/28).**
    - v31: a network that imitates Greek Gift, the arena's #1 team, gives move hints. About +92 Elo. Arena v22.
-   - v33: the same network also predicts the opponent's moves inside the belief. Arena v23, 79% in 24 games.
-   - v34 and v35: an opponent network retrained on the games of 30 teams. v35 is arena v25 (78% in its first 38 games).
+   - v33: the same network also predicts the opponent's moves inside the belief. Arena v23, 73% in 26 games.
+   - v34 and v35: an opponent network retrained on the games of 30 teams. v35 became arena v25, our most-played version: 1,338 games, 611 wins, 180 draws and 547 losses.
+6. **After v35 (v36 to v42, 11/29 to 12/9).** None of these clearly beat v35.
+   - v36: an opening term from a value network learned from the champion's games. +2.4 points in 400 games, which is not significant, and 47.7% in 88 games against v35.
+   - v37: information-set search. The opponent's replies follow what the opponent can see, and our next move follows what we would see. It failed its no-harm check twice and was dropped.
+   - v38: a passed-pawn race term for pawns that the opponent cannot see. 49.7% in 352 games against v35.
+   - v39 was never built.
+   - v40: piece-square tables at the search leaves. The search became 2.5 times slower, so it stopped before any match.
+   - v41: the Stockfish 19 engine scores each candidate move on the sampled boards. It beat v35 locally (57.7% in 136 games), but in the arena the two were about level. Arena v27.
+   - v42: v41 with more thinking time, use of the idle clock and one opening-trap veto. 50.6% in 400 games against v41. Arena v28.
 
 ## Timeline
 
@@ -67,6 +76,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v33](versions/justin_v33) | 2026-11-28 | v32 + the champion network also predicts opponent moves inside the belief | vs v25, 400 games: 69.0% (65.4-72.6); paired vs v31: +6.1 points (+0.8..+11.4) | new best; uploaded as arena v23; arena: v23 (final): 24 games, 19W 0D 5L = 79.2%, performance ~1755 |
 | [justin_v34](versions/justin_v34) | 2026-11-28 | v33 + opponent network: the champion network retrained on its opponents' moves | vs v25, 400 games: 70.6% (67.2-74.1); paired vs v33: +1.6 points (-3.1..+6.4) | met the 'no worse' rule; ZIP checked but never uploaded (v35 chosen) |
 | [justin_v35](versions/justin_v35) | 2026-11-28 | v34 with a retrained opponent network (games of 30 teams we often meet added) | vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1) | chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25; arena: v25 (still live): 38 games, 29W 1D 8L = 77.6%, performance ~1653 at 2026-11-29 20:27 EST |
+| [justin_v36](versions/justin_v36) | 2026-11-29 | v35 + an opening term from a value network learned from the champion's games (weight 0.5) | vs v25, 400 games: 73.5% (v35: 71.1%); paired vs v35: +2.4 points (-2.5..+7.2); SPRT vs v35: 88 games, 20W 44D 24L = 47.7% | not adopted (gain not proven; the SPRT against v35 rejected it) |
 <!-- TIMELINE END -->
 
 ## What the folders contain
@@ -74,26 +84,27 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 - **English only:** many comments and docstrings in our development code were in Chinese. Here they are translated into English, and the code itself is unchanged. For every translated Python file, `tools/museum.py check` confirms two things: the syntax tree is identical to the original once all strings are masked, and every string without Chinese text is unchanged.
 - **run.sh:** for each version we packed for the arena, `run.sh` is the packed one, so it starts the bot with the arena settings. The development `run.sh` uses the default settings, where the newest features are off. All other files are the same as in the ZIP.
 - **Tests:** `test_*.py` are the unit tests we ran in the development repository. Many of them compare a version with its parent folder, or read files that exist only there, so not all of them run here.
-- **museum.json:** one record per version: the source folder and commit, the date, the idea, the test result, the verdict and the ZIP's SHA-256.
+- **Stockfish (v41 and v42):** the `stockfish` folder holds the unchanged source of Stockfish 19 with its licence (`Copying.txt`, GPL v3) and `AUTHORS`. It also holds the engine's network file `nn-1a298aa575a0.nnue` (94 MiB), taken from the arena ZIP because it was too large for our development repository.
+- **museum.json:** one record per version: the source folder and commit, the date, the idea, the test result, the verdict, the ZIP's SHA-256 and any files taken only from the ZIP.
 
 ## Run a version
 
 ```sh
 cd versions/justin_v35
-bash build.sh    # only versions with fowcore.cpp (v24 and later)
+bash build.sh    # only versions with fowcore.cpp (v24 and later); v41 and v42 also build Stockfish (about 2 minutes)
 python3 referee.py --trusted-local \
   --white 'bash run.sh' --black 'python3 uniform_random.py --seed 7' \
   --base-time 180 --increment 2 --output game.json
 ```
 
-You need Python 3 with `chess==1.11.2`. From v31 on, you also need `numpy` and `onnxruntime`, and from v24 on `g++`. To upload a version, zip the folder's contents without `test_*.py`, `__pycache__` and `libfowcore.so`.
+You need Python 3 with `chess==1.11.2`. From v31 on, you also need `numpy` and `onnxruntime`, and from v24 on `g++`. To upload a version, zip the folder's contents without `test_*.py`, `__pycache__`, `libfowcore.so` and the built `stockfish/*.bin` files.
 
 ## Add a new version
 
 ```sh
-python3 tools/museum.py add --dev ~/FogOfWar --num 36 --date 2026-11-30T12:00:00-05:00 \
-  --idea "v35 + ..." --test "..." --verdict "..." [--zip ~/FogOfWar/bots/safe_v36.zip]
+python3 tools/museum.py add --dev ~/FogOfWar --num 43 --date 2026-12-20T12:00:00-05:00 \
+  --idea "v42 + ..." --test "..." --verdict "..." [--zip ~/FogOfWar/bots/safe_v43.zip [--zip-extra]]
 python3 tools/museum.py check --dev ~/FogOfWar
 ```
 
-`add` copies the committed folder and translates its Chinese comments with a line table that is kept outside this repo. Then it updates `museum.json` and this README's timeline, and makes one commit. `check` confirms that every folder still matches its source.
+`add` copies the committed folder and translates its Chinese comments with a line table that is kept outside this repo. Then it updates `museum.json` and this README's timeline, and makes one commit. `--zip-extra` also copies files that exist only in the ZIP, and `set` changes a record later. `check` confirms that every folder still matches its source.

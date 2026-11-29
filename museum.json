@@ -691,6 +691,34 @@
         "test_v34.py",
         "test_v35.py"
       ]
+    },
+    {
+      "num": 36,
+      "name": "justin_v36",
+      "source": "bots/safe_v36",
+      "source_commit": "e9dbe209328d0cfcb8cb260f0bc2a608605865e1",
+      "date": "2026-11-29T05:40:00-05:00",
+      "idea": "v35 + an opening term from a value network learned from the champion's games (weight 0.5)",
+      "test": "vs v25, 400 games: 73.5% (v35: 71.1%); paired vs v35: +2.4 points (-2.5..+7.2); SPRT vs v35: 88 games, 20W 44D 24L = 47.7%",
+      "verdict": "not adopted (gain not proven; the SPRT against v35 rejected it)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py",
+        "test_v36.py"
+      ]
     }
   ]
 }
