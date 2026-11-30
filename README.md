@@ -77,6 +77,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v34](versions/justin_v34) | 2026-11-28 | v33 + opponent network: the champion network retrained on its opponents' moves | vs v25, 400 games: 70.6% (67.2-74.1); paired vs v33: +1.6 points (-3.1..+6.4) | met the 'no worse' rule; ZIP checked but never uploaded (v35 chosen) |
 | [justin_v35](versions/justin_v35) | 2026-11-28 | v34 with a retrained opponent network (games of 30 teams we often meet added) | vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1) | chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25; arena: v25 (still live): 38 games, 29W 1D 8L = 77.6%, performance ~1653 at 2026-11-29 20:27 EST |
 | [justin_v36](versions/justin_v36) | 2026-11-29 | v35 + an opening term from a value network learned from the champion's games (weight 0.5) | vs v25, 400 games: 73.5% (v35: 71.1%); paired vs v35: +2.4 points (-2.5..+7.2); SPRT vs v35: 88 games, 20W 44D 24L = 47.7% | not adopted (gain not proven; the SPRT against v35 rejected it) |
+| [justin_v37](versions/justin_v37) | 2026-11-30 | v35 + information-set search: the opponent's replies follow what the opponent can see, and our second move follows what we would see (switch off by default) | offline no-harm check failed twice (bench -0.0017, lower bound -0.0031; the limit was -0.002) | dropped before any match (with the switch off it plays as v35) |
 <!-- TIMELINE END -->
 
 ## What the folders contain

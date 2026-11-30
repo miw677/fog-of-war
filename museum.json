@@ -719,6 +719,34 @@
         "test_v35.py",
         "test_v36.py"
       ]
+    },
+    {
+      "num": 37,
+      "name": "justin_v37",
+      "source": "bots/safe_v37",
+      "source_commit": "e9dbe209328d0cfcb8cb260f0bc2a608605865e1",
+      "date": "2026-11-30T17:40:00-05:00",
+      "idea": "v35 + information-set search: the opponent's replies follow what the opponent can see, and our second move follows what we would see (switch off by default)",
+      "test": "offline no-harm check failed twice (bench -0.0017, lower bound -0.0031; the limit was -0.002)",
+      "verdict": "dropped before any match (with the switch off it plays as v35)",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py",
+        "test_v37.py"
+      ]
     }
   ]
 }

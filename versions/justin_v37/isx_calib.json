@@ -1,0 +1,881 @@
+{
+ "format": "ISX3 reply-model calibration v1 (tools/calib_reply_model.py; task 4.54 S0')",
+ "built_at": "2026-11-30T08:17:39+00:00",
+ "plan": "logs/task454_plan.md",
+ "plan_sha256": "e724d71b653a6f399b25540f8466900d80c1c01ba9750579928ede04404c00ec",
+ "model": "binned",
+ "isx_lambda": 0.5,
+ "classes": [
+  "walk_big",
+  "walk_pawn",
+  "king_hidden",
+  "escape_hidden",
+  "th_quiet"
+ ],
+ "stale_bins": [
+  "0-2",
+  "3-6",
+  "7+/never"
+ ],
+ "cells": [
+  "walk_big/0-2",
+  "walk_big/3-6",
+  "walk_big/7+",
+  "walk_pawn/0-2",
+  "walk_pawn/3-6",
+  "walk_pawn/7+",
+  "king_hidden",
+  "escape_hidden",
+  "th_quiet"
+ ],
+ "factors": {
+  "walk_big": [
+   0.3735219993801829,
+   0.25561300862102637,
+   0.42242589548224774
+  ],
+  "walk_pawn": [
+   0.49255110196789725,
+   0.35543380854851164,
+   0.633107472596981
+  ],
+  "king_hidden": 0.30140833838505343,
+  "escape_hidden": 4.592900174725276,
+  "th_quiet": 1.491784405440644
+ },
+ "check_B": {
+  "decisions": 24765,
+  "cells": [
+   {
+    "cell": "walk_big/0-2",
+    "opportunities": 1270,
+    "real": 70,
+    "pred": 62.01465982420814,
+    "pred_uncorrected": 104.81706711567422,
+    "zero": false
+   },
+   {
+    "cell": "walk_big/3-6",
+    "opportunities": 1929,
+    "real": 30,
+    "pred": 33.72127517359029,
+    "pred_uncorrected": 88.47409458161157,
+    "zero": false
+   },
+   {
+    "cell": "walk_big/7+",
+    "opportunities": 20888,
+    "real": 1134,
+    "pred": 1080.2195917300503,
+    "pred_uncorrected": 1939.912146659738,
+    "zero": false
+   },
+   {
+    "cell": "walk_pawn/0-2",
+    "opportunities": 717,
+    "real": 33,
+    "pred": 33.344033263613554,
+    "pred_uncorrected": 46.010264915352444,
+    "zero": false
+   },
+   {
+    "cell": "walk_pawn/3-6",
+    "opportunities": 1082,
+    "real": 25,
+    "pred": 24.245987079386854,
+    "pred_uncorrected": 48.5439037706632,
+    "zero": false
+   },
+   {
+    "cell": "walk_pawn/7+",
+    "opportunities": 17820,
+    "real": 1069,
+    "pred": 1067.4441376461755,
+    "pred_uncorrected": 1404.1827361818896,
+    "zero": false
+   },
+   {
+    "cell": "king_hidden",
+    "opportunities": 6556,
+    "real": 202,
+    "pred": 199.3385006148892,
+    "pred_uncorrected": 483.66281098628724,
+    "zero": false
+   },
+   {
+    "cell": "escape_hidden",
+    "opportunities": 453,
+    "real": 332,
+    "pred": 339.96750772814096,
+    "pred_uncorrected": 188.51832913056214,
+    "zero": false
+   },
+   {
+    "cell": "th_quiet",
+    "opportunities": 1641,
+    "real": 177,
+    "pred": 178.95428399976564,
+    "pred_uncorrected": 123.85224718228324,
+    "zero": false
+   }
+  ],
+  "pooled": [
+   {
+    "class": "walk_big",
+    "real": 1234,
+    "pred": 1175.9555267278488,
+    "pred_uncorrected": 2133.2033083570236,
+    "cells": [
+     "walk_big/0-2",
+     "walk_big/3-6",
+     "walk_big/7+"
+    ]
+   },
+   {
+    "class": "walk_pawn",
+    "real": 1127,
+    "pred": 1125.0341579891758,
+    "pred_uncorrected": 1498.7369048679052,
+    "cells": [
+     "walk_pawn/0-2",
+     "walk_pawn/3-6",
+     "walk_pawn/7+"
+    ]
+   },
+   {
+    "class": "king_hidden",
+    "real": 202,
+    "pred": 199.3385006148892,
+    "pred_uncorrected": 483.66281098628724,
+    "cells": [
+     "king_hidden"
+    ]
+   },
+   {
+    "class": "escape_hidden",
+    "real": 332,
+    "pred": 339.96750772814096,
+    "pred_uncorrected": 188.51832913056214,
+    "cells": [
+     "escape_hidden"
+    ]
+   },
+   {
+    "class": "th_quiet",
+    "real": 177,
+    "pred": 178.95428399976564,
+    "pred_uncorrected": 123.85224718228324,
+    "cells": [
+     "th_quiet"
+    ]
+   }
+  ],
+  "logloss": {
+   "corrected": 2.084089067454817,
+   "uncorrected": 2.1118349817430015,
+   "impossible_played": 0
+  },
+  "cells_ok": true,
+  "pooled_ok": true,
+  "logloss_ok": true,
+  "pass": true,
+  "rules": {
+   "cell_min_events": 50,
+   "cell_tolerance": 0.2,
+   "pooled_tolerance": 0.15,
+   "logloss_margin": 0.002
+  }
+ },
+ "binned": {
+  "factors": {
+   "walk_big": [
+    0.3735219993801829,
+    0.25561300862102637,
+    0.42242589548224774
+   ],
+   "walk_pawn": [
+    0.49255110196789725,
+    0.35543380854851164,
+    0.633107472596981
+   ],
+   "king_hidden": 0.30140833838505343,
+   "escape_hidden": 4.592900174725276,
+   "th_quiet": 1.491784405440644
+  },
+  "log_factor_se": [
+   0.1687226289286151,
+   0.19184840517543175,
+   0.03591492481065786,
+   0.22142114548260794,
+   0.2092492505633979,
+   0.03766352004057847,
+   0.08106624904668161,
+   0.12011687042366659,
+   0.08708556416954026
+  ],
+  "fit_A": {
+   "decisions": 24406,
+   "cells": [
+    {
+     "cell": "walk_big/0-2",
+     "opportunities": 1261,
+     "real": 55,
+     "pred": 55.01969556751056,
+     "pred_uncorrected": 93.56356698791737,
+     "zero": false
+    },
+    {
+     "cell": "walk_big/3-6",
+     "opportunities": 1852,
+     "real": 35,
+     "pred": 35.02728181326653,
+     "pred_uncorrected": 88.70164281699064,
+     "zero": false
+    },
+    {
+     "cell": "walk_big/7+",
+     "opportunities": 20478,
+     "real": 1056,
+     "pred": 1056.017234824857,
+     "pred_uncorrected": 1897.2698802735522,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/0-2",
+     "opportunities": 703,
+     "real": 36,
+     "pred": 36.01416314126823,
+     "pred_uncorrected": 50.08454806399128,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/3-6",
+     "opportunities": 1029,
+     "real": 31,
+     "pred": 31.0206883247925,
+     "pred_uncorrected": 60.049960553501954,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/7+",
+     "opportunities": 17335,
+     "real": 998,
+     "pred": 998.0091423017666,
+     "pred_uncorrected": 1312.8110892346979,
+     "zero": false
+    },
+    {
+     "cell": "king_hidden",
+     "opportunities": 6238,
+     "real": 205,
+     "pred": 205.02398578655314,
+     "pred_uncorrected": 480.1083106109936,
+     "zero": false
+    },
+    {
+     "cell": "escape_hidden",
+     "opportunities": 450,
+     "real": 341,
+     "pred": 340.9695097665822,
+     "pred_uncorrected": 188.72145671153476,
+     "zero": false
+    },
+    {
+     "cell": "th_quiet",
+     "opportunities": 1494,
+     "real": 172,
+     "pred": 171.99200054018064,
+     "pred_uncorrected": 119.1067291334781,
+     "zero": false
+    }
+   ],
+   "pooled": [
+    {
+     "class": "walk_big",
+     "real": 1146,
+     "pred": 1146.0642122056342,
+     "pred_uncorrected": 2079.53509007846,
+     "cells": [
+      "walk_big/0-2",
+      "walk_big/3-6",
+      "walk_big/7+"
+     ]
+    },
+    {
+     "class": "walk_pawn",
+     "real": 1065,
+     "pred": 1065.0439937678273,
+     "pred_uncorrected": 1422.945597852191,
+     "cells": [
+      "walk_pawn/0-2",
+      "walk_pawn/3-6",
+      "walk_pawn/7+"
+     ]
+    },
+    {
+     "class": "king_hidden",
+     "real": 205,
+     "pred": 205.02398578655314,
+     "pred_uncorrected": 480.1083106109936,
+     "cells": [
+      "king_hidden"
+     ]
+    },
+    {
+     "class": "escape_hidden",
+     "real": 341,
+     "pred": 340.9695097665822,
+     "pred_uncorrected": 188.72145671153476,
+     "cells": [
+      "escape_hidden"
+     ]
+    },
+    {
+     "class": "th_quiet",
+     "real": 172,
+     "pred": 171.99200054018064,
+     "pred_uncorrected": 119.1067291334781,
+     "cells": [
+      "th_quiet"
+     ]
+    }
+   ],
+   "logloss": {
+    "corrected": 2.1055256092582084,
+    "uncorrected": 2.135800407082646,
+    "impossible_played": 0
+   },
+   "cells_ok": true,
+   "pooled_ok": true,
+   "logloss_ok": true,
+   "pass": true,
+   "rules": {
+    "cell_min_events": 50,
+    "cell_tolerance": 0.2,
+    "pooled_tolerance": 0.15,
+    "logloss_margin": 0.002
+   }
+  },
+  "check_B": {
+   "decisions": 24765,
+   "cells": [
+    {
+     "cell": "walk_big/0-2",
+     "opportunities": 1270,
+     "real": 70,
+     "pred": 62.01465982420814,
+     "pred_uncorrected": 104.81706711567422,
+     "zero": false
+    },
+    {
+     "cell": "walk_big/3-6",
+     "opportunities": 1929,
+     "real": 30,
+     "pred": 33.72127517359029,
+     "pred_uncorrected": 88.47409458161157,
+     "zero": false
+    },
+    {
+     "cell": "walk_big/7+",
+     "opportunities": 20888,
+     "real": 1134,
+     "pred": 1080.2195917300503,
+     "pred_uncorrected": 1939.912146659738,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/0-2",
+     "opportunities": 717,
+     "real": 33,
+     "pred": 33.344033263613554,
+     "pred_uncorrected": 46.010264915352444,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/3-6",
+     "opportunities": 1082,
+     "real": 25,
+     "pred": 24.245987079386854,
+     "pred_uncorrected": 48.5439037706632,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/7+",
+     "opportunities": 17820,
+     "real": 1069,
+     "pred": 1067.4441376461755,
+     "pred_uncorrected": 1404.1827361818896,
+     "zero": false
+    },
+    {
+     "cell": "king_hidden",
+     "opportunities": 6556,
+     "real": 202,
+     "pred": 199.3385006148892,
+     "pred_uncorrected": 483.66281098628724,
+     "zero": false
+    },
+    {
+     "cell": "escape_hidden",
+     "opportunities": 453,
+     "real": 332,
+     "pred": 339.96750772814096,
+     "pred_uncorrected": 188.51832913056214,
+     "zero": false
+    },
+    {
+     "cell": "th_quiet",
+     "opportunities": 1641,
+     "real": 177,
+     "pred": 178.95428399976564,
+     "pred_uncorrected": 123.85224718228324,
+     "zero": false
+    }
+   ],
+   "pooled": [
+    {
+     "class": "walk_big",
+     "real": 1234,
+     "pred": 1175.9555267278488,
+     "pred_uncorrected": 2133.2033083570236,
+     "cells": [
+      "walk_big/0-2",
+      "walk_big/3-6",
+      "walk_big/7+"
+     ]
+    },
+    {
+     "class": "walk_pawn",
+     "real": 1127,
+     "pred": 1125.0341579891758,
+     "pred_uncorrected": 1498.7369048679052,
+     "cells": [
+      "walk_pawn/0-2",
+      "walk_pawn/3-6",
+      "walk_pawn/7+"
+     ]
+    },
+    {
+     "class": "king_hidden",
+     "real": 202,
+     "pred": 199.3385006148892,
+     "pred_uncorrected": 483.66281098628724,
+     "cells": [
+      "king_hidden"
+     ]
+    },
+    {
+     "class": "escape_hidden",
+     "real": 332,
+     "pred": 339.96750772814096,
+     "pred_uncorrected": 188.51832913056214,
+     "cells": [
+      "escape_hidden"
+     ]
+    },
+    {
+     "class": "th_quiet",
+     "real": 177,
+     "pred": 178.95428399976564,
+     "pred_uncorrected": 123.85224718228324,
+     "cells": [
+      "th_quiet"
+     ]
+    }
+   ],
+   "logloss": {
+    "corrected": 2.084089067454817,
+    "uncorrected": 2.1118349817430015,
+    "impossible_played": 0
+   },
+   "cells_ok": true,
+   "pooled_ok": true,
+   "logloss_ok": true,
+   "pass": true,
+   "rules": {
+    "cell_min_events": 50,
+    "cell_tolerance": 0.2,
+    "pooled_tolerance": 0.15,
+    "logloss_margin": 0.002
+   }
+  }
+ },
+ "fallback": {
+  "factors": {
+   "walk_big": [
+    0.0,
+    0.0,
+    0.4220553615482837
+   ],
+   "walk_pawn": [
+    0.0,
+    0.0,
+    0.6329126746432557
+   ],
+   "king_hidden": 0.3015710985328209,
+   "escape_hidden": 4.580857953586629,
+   "th_quiet": 1.4904359382628762
+  },
+  "log_factor_se": [
+   NaN,
+   NaN,
+   0.03592556228309709,
+   NaN,
+   NaN,
+   0.03767246028043036,
+   0.08126890035335818,
+   0.12088079819519636,
+   0.08709259840896563
+  ],
+  "zero_cells": [
+   "walk_big/0-2",
+   "walk_big/3-6",
+   "walk_pawn/0-2",
+   "walk_pawn/3-6"
+  ],
+  "fit_A": {
+   "decisions": 24406,
+   "cells": [
+    {
+     "cell": "walk_big/0-2",
+     "opportunities": 1261,
+     "real": 55,
+     "pred": 0.0,
+     "pred_uncorrected": 93.56356698791737,
+     "zero": true
+    },
+    {
+     "cell": "walk_big/3-6",
+     "opportunities": 1852,
+     "real": 35,
+     "pred": 0.0,
+     "pred_uncorrected": 88.70164281699064,
+     "zero": true
+    },
+    {
+     "cell": "walk_big/7+",
+     "opportunities": 20478,
+     "real": 1056,
+     "pred": 1060.84926875984,
+     "pred_uncorrected": 1897.2698802735522,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/0-2",
+     "opportunities": 703,
+     "real": 36,
+     "pred": 0.0,
+     "pred_uncorrected": 50.08454806399128,
+     "zero": true
+    },
+    {
+     "cell": "walk_pawn/3-6",
+     "opportunities": 1029,
+     "real": 31,
+     "pred": 0.0,
+     "pred_uncorrected": 60.049960553501954,
+     "zero": true
+    },
+    {
+     "cell": "walk_pawn/7+",
+     "opportunities": 17335,
+     "real": 998,
+     "pred": 1002.0514684526983,
+     "pred_uncorrected": 1312.8110892346979,
+     "zero": false
+    },
+    {
+     "cell": "king_hidden",
+     "opportunities": 6238,
+     "real": 205,
+     "pred": 207.9692216885769,
+     "pred_uncorrected": 480.1083106109936,
+     "zero": false
+    },
+    {
+     "cell": "escape_hidden",
+     "opportunities": 450,
+     "real": 341,
+     "pred": 341.90627431017606,
+     "pred_uncorrected": 188.72145671153476,
+     "zero": false
+    },
+    {
+     "cell": "th_quiet",
+     "opportunities": 1494,
+     "real": 172,
+     "pred": 172.33905642006744,
+     "pred_uncorrected": 119.1067291334781,
+     "zero": false
+    }
+   ],
+   "pooled": [
+    {
+     "class": "walk_big",
+     "real": 1056,
+     "pred": 1060.84926875984,
+     "pred_uncorrected": 1897.2698802735522,
+     "cells": [
+      "walk_big/7+"
+     ]
+    },
+    {
+     "class": "walk_pawn",
+     "real": 998,
+     "pred": 1002.0514684526983,
+     "pred_uncorrected": 1312.8110892346979,
+     "cells": [
+      "walk_pawn/7+"
+     ]
+    },
+    {
+     "class": "king_hidden",
+     "real": 205,
+     "pred": 207.9692216885769,
+     "pred_uncorrected": 480.1083106109936,
+     "cells": [
+      "king_hidden"
+     ]
+    },
+    {
+     "class": "escape_hidden",
+     "real": 341,
+     "pred": 341.90627431017606,
+     "pred_uncorrected": 188.72145671153476,
+     "cells": [
+      "escape_hidden"
+     ]
+    },
+    {
+     "class": "th_quiet",
+     "real": 172,
+     "pred": 172.33905642006744,
+     "pred_uncorrected": 119.1067291334781,
+     "cells": [
+      "th_quiet"
+     ]
+    }
+   ],
+   "logloss": {
+    "corrected": 2.105280949008734,
+    "uncorrected": 2.135800407082646,
+    "impossible_played": 157
+   },
+   "cells_ok": true,
+   "pooled_ok": true,
+   "logloss_ok": false,
+   "pass": false,
+   "rules": {
+    "cell_min_events": 50,
+    "cell_tolerance": 0.2,
+    "pooled_tolerance": 0.15,
+    "logloss_margin": 0.002
+   }
+  },
+  "check_B": {
+   "decisions": 24765,
+   "cells": [
+    {
+     "cell": "walk_big/0-2",
+     "opportunities": 1270,
+     "real": 70,
+     "pred": 0.0,
+     "pred_uncorrected": 104.81706711567422,
+     "zero": true
+    },
+    {
+     "cell": "walk_big/3-6",
+     "opportunities": 1929,
+     "real": 30,
+     "pred": 0.0,
+     "pred_uncorrected": 88.47409458161157,
+     "zero": true
+    },
+    {
+     "cell": "walk_big/7+",
+     "opportunities": 20888,
+     "real": 1134,
+     "pred": 1084.4338115582698,
+     "pred_uncorrected": 1939.912146659738,
+     "zero": false
+    },
+    {
+     "cell": "walk_pawn/0-2",
+     "opportunities": 717,
+     "real": 33,
+     "pred": 0.0,
+     "pred_uncorrected": 46.010264915352444,
+     "zero": true
+    },
+    {
+     "cell": "walk_pawn/3-6",
+     "opportunities": 1082,
+     "real": 25,
+     "pred": 0.0,
+     "pred_uncorrected": 48.5439037706632,
+     "zero": true
+    },
+    {
+     "cell": "walk_pawn/7+",
+     "opportunities": 17820,
+     "real": 1069,
+     "pred": 1070.7801288387484,
+     "pred_uncorrected": 1404.1827361818896,
+     "zero": false
+    },
+    {
+     "cell": "king_hidden",
+     "opportunities": 6556,
+     "real": 202,
+     "pred": 200.3676591659357,
+     "pred_uncorrected": 483.66281098628724,
+     "zero": false
+    },
+    {
+     "cell": "escape_hidden",
+     "opportunities": 453,
+     "real": 332,
+     "pred": 340.05902412242926,
+     "pred_uncorrected": 188.51832913056214,
+     "zero": false
+    },
+    {
+     "cell": "th_quiet",
+     "opportunities": 1641,
+     "real": 177,
+     "pred": 179.2785050109648,
+     "pred_uncorrected": 123.85224718228324,
+     "zero": false
+    }
+   ],
+   "pooled": [
+    {
+     "class": "walk_big",
+     "real": 1134,
+     "pred": 1084.4338115582698,
+     "pred_uncorrected": 1939.912146659738,
+     "cells": [
+      "walk_big/7+"
+     ]
+    },
+    {
+     "class": "walk_pawn",
+     "real": 1069,
+     "pred": 1070.7801288387484,
+     "pred_uncorrected": 1404.1827361818896,
+     "cells": [
+      "walk_pawn/7+"
+     ]
+    },
+    {
+     "class": "king_hidden",
+     "real": 202,
+     "pred": 200.3676591659357,
+     "pred_uncorrected": 483.66281098628724,
+     "cells": [
+      "king_hidden"
+     ]
+    },
+    {
+     "class": "escape_hidden",
+     "real": 332,
+     "pred": 340.05902412242926,
+     "pred_uncorrected": 188.51832913056214,
+     "cells": [
+      "escape_hidden"
+     ]
+    },
+    {
+     "class": "th_quiet",
+     "real": 177,
+     "pred": 179.2785050109648,
+     "pred_uncorrected": 123.85224718228324,
+     "cells": [
+      "th_quiet"
+     ]
+    }
+   ],
+   "logloss": {
+    "corrected": 2.0842398685572543,
+    "uncorrected": 2.1118349817430015,
+    "impossible_played": 158
+   },
+   "cells_ok": true,
+   "pooled_ok": true,
+   "logloss_ok": false,
+   "pass": false,
+   "rules": {
+    "cell_min_events": 50,
+    "cell_tolerance": 0.2,
+    "pooled_tolerance": 0.15,
+    "logloss_margin": 0.002
+   }
+  }
+ },
+ "opponent_model": {
+  "net": "opp_policy.onnx",
+  "net_sha256": "925e3a85a9766880ebb25b7d16a429f698df0bfd0f20401e9f20f490e2665bd2",
+  "mix": 0.75,
+  "eps": 0.01,
+  "linear": "opponent_weights.py",
+  "linear_sha256": "7abb8016c7889f6dc7427b3e7105fdd250db55d9b08b8ef7188c96b89f145e61"
+ },
+ "data": {
+  "meta": "data/opp/pop_v2/meta.json",
+  "split": "test",
+  "meta_sha256": "1695765654f830a0964e3a28f24ddb781f313cf5c35aab843dbc111799fa0b76",
+  "halves": "A if (int(sha1(game id), 16) // 20) % 2 == 0 else B",
+  "min_rating": 1600.0,
+  "ratings": "data/arena/bulk/in-pawn-sight/leaderboard.json",
+  "ratings_sha256": "505c256a33f810757cdeb21f3068bc0f7814beb72c21918f46c13b4400765b28",
+  "mover_teams": [
+   "Cranberry Lemon",
+   "Crimson Fog",
+   "Cross-Registered Players",
+   "Decent Chess Bot",
+   "Ex Republics",
+   "Farsight",
+   "Foggy Fischer",
+   "Fogitos",
+   "Gravel Road",
+   "HYPOTHERMIA",
+   "IAmAVirus",
+   "IGM",
+   "In Pawn Sight",
+   "Instructors",
+   "Knight Vision",
+   "Lost Signal",
+   "Magnus Monte Carlsen",
+   "Mist Opportunities",
+   "Next",
+   "Preface",
+   "RATIRL",
+   "Resting Bishop Faces",
+   "Strongly Invisible",
+   "TUM",
+   "Team 319",
+   "Trojan Horse",
+   "Unicorns",
+   "duck",
+   "frog",
+   "sillygeese"
+  ],
+  "games": {
+   "A": 470,
+   "B": 467
+  },
+  "decisions": {
+   "A": 24406,
+   "B": 24765
+  },
+  "skipped": {
+   "no_rated_mover": 160
+  },
+  "max_games": null
+ },
+ "fit": {
+  "method": "penalized maximum likelihood (Newton), one log-factor per cell",
+  "ridge": 0.01
+ },
+ "seconds": 123.9
+}
