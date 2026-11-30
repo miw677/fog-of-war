@@ -1,0 +1,147 @@
+{
+ "task": "4.55 WP3 E-lite (logs/task455_plan.md)",
+ "names": [
+  "r4_hidden_mg",
+  "r4_hidden_eg",
+  "r4_seen_mg",
+  "r4_seen_eg",
+  "r5_hidden_mg",
+  "r5_hidden_eg",
+  "r5_seen_mg",
+  "r5_seen_eg",
+  "r6_hidden_mg",
+  "r6_hidden_eg",
+  "r6_seen_mg",
+  "r6_seen_eg",
+  "r7_hidden_mg",
+  "r7_hidden_eg",
+  "r7_seen_mg",
+  "r7_seen_eg",
+  "free_r45",
+  "free_r67",
+  "unstoppable",
+  "kdist_eg",
+  "protected"
+ ],
+ "weights": [
+  0.0,
+  0.6721826155209677,
+  0.12358404832688431,
+  0.6364181715113548,
+  0.0,
+  1.338516572346225,
+  0.5358941971408897,
+  0.8234849827614622,
+  0.0,
+  1.4551803886406058,
+  0.6025739990455318,
+  0.6507198861284534,
+  0.0,
+  2.9663368319666663,
+  1.154339256143395,
+  1.0239869345195542,
+  0.45918851084421275,
+  1.2988736197742201,
+  0.7884458420939072,
+  0.2302650850980692,
+  -0.020904373708335477
+ ],
+ "units": "pawns of expected material change per unit feature; PP(side) = weights . X(side)",
+ "target": {
+  "lambda_d16": 0.75,
+  "formula": "lambda x d16 + (1 - lambda) x d32"
+ },
+ "alpha": 1000.0,
+ "nuisance": {
+  "names": [
+   "intercept",
+   "mq",
+   "band_s_1600_1799",
+   "band_s_1800plus",
+   "band_s_unknown",
+   "band_o_1600_1799",
+   "band_o_1800plus",
+   "band_o_unknown"
+  ],
+  "coef": [
+   -0.20407664031017492,
+   0.06710793008259133,
+   0.30995353683601223,
+   1.1806330822673288,
+   0.10321704825579488,
+   -0.11534950975188518,
+   -1.081738817453911,
+   -0.02163829605545718
+  ]
+ },
+ "o1": {
+  "pass": true,
+  "a_gain_pass": true,
+  "b_sign_pass": true,
+  "held_out_nogg": {
+   "rows": 7282,
+   "games": 557,
+   "r2_full": 0.15390469097567894,
+   "r2_base": 0.05895382506528435,
+   "gain": 0.09495086591039459,
+   "gain_ci": [
+    0.05722006139970576,
+    0.12828066247707284
+   ]
+  },
+  "held_out_all": {
+   "rows": 43445,
+   "games": 3046,
+   "r2_full": 0.1532156622619728,
+   "r2_base": 0.05714189893712451,
+   "gain": 0.0960737633248483,
+   "gain_ci": [
+    0.0825869408684217,
+    0.1089808296019526
+   ]
+  },
+  "held_out_gg": {
+   "rows": 36163,
+   "games": 2489,
+   "r2_full": 0.15276435338273642,
+   "r2_base": 0.05635980226581261,
+   "gain": 0.09640455111692381,
+   "gain_ci": [
+    0.08139515737985552,
+    0.10967255083121372
+   ]
+  },
+  "flips_either_fit_ci": [],
+  "flips_both_fit_ci": [],
+  "flips_main_fit_ci": []
+ },
+ "dataset": {
+  "pp_data_npz_sha256": "13a3e3ebc1f349e07ebdd9191b2e9ece1a4217641ea70b81c8865a2990cf5d7e",
+  "meta": {
+   "games": 21755,
+   "gg_games": 17653,
+   "rows": 234890,
+   "script_sha256": "257f0e8420656373df0a5a7533ad375b90a0e2f9411f976f79bb8b512b7cf951",
+   "library_sha256": "832c16730c6e7786db2a47e105e5ed21f38b4329c0b11521af189bb12a1efca9",
+   "fowcore_cpp_sha256": "8117aca723222dd2ab507466451cdc1225d8d8ccb3d405c28b2f9fc83b4c5726",
+   "leaderboard_sha256": "d214890de57b356f705bf1d01b5d09f64e76e1d5e6f8aadacb8b8fb9e383eef6",
+   "q_depth": 8,
+   "horizons": [
+    16,
+    32
+   ]
+  }
+ },
+ "fit_script_sha256": "0035a6191af1db0a5f2ae2da1159ebcb135e95d031a736463837421129deafcb",
+ "second_look": {
+  "plan": "logs/task455_plan.md Amendment 1 item 2",
+  "drop": "hidden_mg",
+  "dropped": [
+   "r4_hidden_mg",
+   "r5_hidden_mg",
+   "r6_hidden_mg",
+   "r7_hidden_mg"
+  ],
+  "note": "second look at the held-out split already seen once in stage 1; a pass only allows the C++ build, the decision is the match"
+ }
+}

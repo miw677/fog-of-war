@@ -1,0 +1,142 @@
+{
+ "task": "4.55 WP3 E-lite (logs/task455_plan.md)",
+ "names": [
+  "r4_hidden_mg",
+  "r4_hidden_eg",
+  "r4_seen_mg",
+  "r4_seen_eg",
+  "r5_hidden_mg",
+  "r5_hidden_eg",
+  "r5_seen_mg",
+  "r5_seen_eg",
+  "r6_hidden_mg",
+  "r6_hidden_eg",
+  "r6_seen_mg",
+  "r6_seen_eg",
+  "r7_hidden_mg",
+  "r7_hidden_eg",
+  "r7_seen_mg",
+  "r7_seen_eg",
+  "free_r45",
+  "free_r67",
+  "unstoppable",
+  "kdist_eg",
+  "protected"
+ ],
+ "weights": [
+  -0.25425620278505684,
+  0.7029871693462757,
+  0.10561760234050625,
+  0.6179885667313469,
+  -0.17322322987483768,
+  1.3477604124524034,
+  0.521832822664304,
+  0.8037665669607035,
+  -0.566045488303236,
+  1.5581573984953718,
+  0.5955195828388303,
+  0.6281978345126572,
+  0.26811287596719163,
+  2.8924797851008752,
+  1.1529858653969647,
+  1.0038230157283947,
+  0.4816053562336556,
+  1.3282611671130995,
+  0.7585453376526634,
+  0.2264658434585099,
+  0.0036251146737518386
+ ],
+ "units": "pawns of expected material change per unit feature; PP(side) = weights . X(side)",
+ "target": {
+  "lambda_d16": 0.75,
+  "formula": "lambda x d16 + (1 - lambda) x d32"
+ },
+ "alpha": 1000.0,
+ "nuisance": {
+  "names": [
+   "intercept",
+   "mq",
+   "band_s_1600_1799",
+   "band_s_1800plus",
+   "band_s_unknown",
+   "band_o_1600_1799",
+   "band_o_1800plus",
+   "band_o_unknown"
+  ],
+  "coef": [
+   -0.2070223756658279,
+   0.0676178449503298,
+   0.30877991385567305,
+   1.174787048254058,
+   0.10308394383837585,
+   -0.11242940530284241,
+   -1.073159213309403,
+   -0.021335465107855195
+  ]
+ },
+ "o1": {
+  "pass": false,
+  "a_gain_pass": true,
+  "b_sign_pass": false,
+  "held_out_nogg": {
+   "rows": 7282,
+   "games": 557,
+   "r2_full": 0.15260710563571422,
+   "r2_base": 0.05895382506528435,
+   "gain": 0.09365328057042988,
+   "gain_ci": [
+    0.056127480622593304,
+    0.12703451343695216
+   ]
+  },
+  "held_out_all": {
+   "rows": 43445,
+   "games": 3046,
+   "r2_full": 0.1533607340655262,
+   "r2_base": 0.05714189893712451,
+   "gain": 0.09621883512840168,
+   "gain_ci": [
+    0.0829170228809546,
+    0.10905350334121328
+   ]
+  },
+  "held_out_gg": {
+   "rows": 36163,
+   "games": 2489,
+   "r2_full": 0.15329554793504974,
+   "r2_base": 0.05635980226581261,
+   "gain": 0.09693574566923713,
+   "gain_ci": [
+    0.08189848210349923,
+    0.11021837953607183
+   ]
+  },
+  "flips_either_fit_ci": [
+   "r4_hidden_mg",
+   "r6_hidden_mg"
+  ],
+  "flips_both_fit_ci": [],
+  "flips_main_fit_ci": [
+   "r4_hidden_mg",
+   "r6_hidden_mg"
+  ]
+ },
+ "dataset": {
+  "pp_data_npz_sha256": "13a3e3ebc1f349e07ebdd9191b2e9ece1a4217641ea70b81c8865a2990cf5d7e",
+  "meta": {
+   "games": 21755,
+   "gg_games": 17653,
+   "rows": 234890,
+   "script_sha256": "257f0e8420656373df0a5a7533ad375b90a0e2f9411f976f79bb8b512b7cf951",
+   "library_sha256": "832c16730c6e7786db2a47e105e5ed21f38b4329c0b11521af189bb12a1efca9",
+   "fowcore_cpp_sha256": "8117aca723222dd2ab507466451cdc1225d8d8ccb3d405c28b2f9fc83b4c5726",
+   "leaderboard_sha256": "d214890de57b356f705bf1d01b5d09f64e76e1d5e6f8aadacb8b8fb9e383eef6",
+   "q_depth": 8,
+   "horizons": [
+    16,
+    32
+   ]
+  }
+ },
+ "fit_script_sha256": "b33556c56a685c3cc1e200560218a2a3d7d3c331f045bda2bc6d770f6b892da8"
+}
