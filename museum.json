@@ -803,6 +803,38 @@
         "test_v35.py",
         "test_v40.py"
       ]
+    },
+    {
+      "num": 41,
+      "name": "justin_v41",
+      "source": "bots/safe_v41",
+      "source_commit": "e9dbe209328d0cfcb8cb260f0bc2a608605865e1",
+      "date": "2026-12-05T13:00:00-05:00",
+      "idea": "v35 + the Stockfish 19 engine scores each candidate move on the sampled boards (depth 3, weight 2)",
+      "test": "SPRT vs v35: accepted after 136 games, 46W 65D 25L = 57.7%; vs v25, 200 games: 74.0% (v35: 69.2% on the same games)",
+      "verdict": "uploaded as arena v27; in the arena about level with v35 (same-period difference about +12 Elo, -59..+84)",
+      "arena": "v27: 224 games, 93W 32D 99L = 48.7%, performance 1645 (1586-1703)",
+      "zip_sha256": "5b72bbeb53435c0649c93f32b67d041cac6aa752088738e9a9dbc0656505980b",
+      "zip_only": [
+        "stockfish/nn-1a298aa575a0.nnue"
+      ],
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py",
+        "test_v41.py"
+      ]
     }
   ]
 }

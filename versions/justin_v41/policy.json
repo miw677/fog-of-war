@@ -1,0 +1,167 @@
+{
+ "onnx": "policy.onnx",
+ "created": "2026-11-28T00:56:30",
+ "opset": 17,
+ "input": "planes float32 (batch, 23, 8, 8), values in [0, 1]",
+ "outputs": {
+  "policy": "float32 (batch, 4096) raw logits, index from * 64 + to (mover-oriented); mask them to the legal moves before use",
+  "value": "float32 (batch, 1), expected result for the mover in [-1, 1]"
+ },
+ "config": {
+  "in_planes": 23,
+  "channels": 96,
+  "blocks": 6,
+  "policy_dim": 64,
+  "n_moves": 4096,
+  "move_index": "oriented from-square * 64 + oriented to-square (cc_core)",
+  "input_scale": "planes = X / 255, in [0, 1]",
+  "data": "data/cc/gg_v2",
+  "train_samples": 458212,
+  "max_samples": null,
+  "epochs": 6,
+  "batch": 512,
+  "lr": 0.002,
+  "weight_decay": 0.0001,
+  "value_weight": 0.25,
+  "value_loss": "binary cross-entropy of (value + 1) / 2 vs (z + 1) / 2, from the logit",
+  "warmup_steps": 161,
+  "total_steps": 5364,
+  "seed": 0,
+  "threads": 4,
+  "select": "loss"
+ },
+ "n_params": 1063849,
+ "epoch": 5,
+ "val": {
+  "n": 24129,
+  "top1": 0.4046582949977206,
+  "top3": 0.6178457457830826,
+  "policy_loss": 2.058850300524978,
+  "value_mse": 0.42294470504728493
+ },
+ "test": {
+  "n": 25670,
+  "top1": 0.40276587456174523,
+  "top3": 0.6157771717958707,
+  "policy_loss": 2.0703484339429843,
+  "value_mse": 0.4342621908329041,
+  "labels_not_legal": 0
+ },
+ "data_meta": {
+  "format": "champion-clone dataset v1 (see the docstring of tools/cc_dataset.py)",
+  "built_at": "2026-11-28T04:19:20+00:00",
+  "build_seconds": 129.4,
+  "settings": {
+   "team": "Greek Gift",
+   "folders": [
+    "data/arena/bulk/greek-gift",
+    "data/arena/greek-gift"
+   ],
+   "out": "data/cc/gg_v2",
+   "min_version": 17,
+   "max_games": null,
+   "split_rule": "int(sha1(game id), 16) % 20: 0 -> test, 1 -> val, else train",
+   "x_scale": 255,
+   "n_planes": 23,
+   "decay": 0.9
+  },
+  "cc_core": {
+   "path": "bots/cc_v1/cc_core.py",
+   "sha256": "de46ff4a77c2b35e18dc1b1b304b9992cc2528d8b7ea6d54ec7fd2481fbd9ee1",
+   "referee_sha256": "2f82ac292bfad29bcb2d701b73c060d1ca8281378b4598f08a620fe5c97255be"
+  },
+  "versions": {
+   "python": "3.14.6",
+   "numpy": "2.3.5",
+   "chess": "1.11.2"
+  },
+  "counts": {
+   "files_listed": 18100,
+   "files_read": 18100,
+   "games_used": 10706,
+   "champion_sides": {
+    "white": 5353,
+    "black": 5353
+   },
+   "skipped": {
+    "unreadable": 0,
+    "invalid": 0,
+    "duplicate": 100,
+    "no_team": 0,
+    "no_result": 0,
+    "old_version": 7294,
+    "no_moves": 0
+   },
+   "samples": 508011,
+   "mean_legal": 32.3,
+   "missing_targets": {
+    "en_passant": 422,
+    "castling": 0,
+    "other": 0
+   }
+  },
+  "champion_versions": {
+   "21": 1466,
+   "25": 7092,
+   "27": 286,
+   "28": 176,
+   "29": 306,
+   "30": 552,
+   "33": 194,
+   "34": 118,
+   "35": 516
+  },
+  "splits": {
+   "train": {
+    "file": "train.npz",
+    "games": 9658,
+    "samples": 458212,
+    "mean_legal": 32.305,
+    "outcomes": {
+     "win": 8238,
+     "draw": 483,
+     "loss": 937
+    }
+   },
+   "val": {
+    "file": "val.npz",
+    "games": 510,
+    "samples": 24129,
+    "mean_legal": 32.306,
+    "outcomes": {
+     "win": 434,
+     "draw": 32,
+     "loss": 44
+    }
+   },
+   "test": {
+    "file": "test.npz",
+    "games": 538,
+    "samples": 25670,
+    "mean_legal": 32.201,
+    "outcomes": {
+     "win": 467,
+     "draw": 23,
+     "loss": 48
+    }
+   }
+  },
+  "code_matches_data": {
+   "sha256": true,
+   "referee_sha256": true
+  }
+ },
+ "check": {
+  "samples": 12,
+  "max_abs_diff": 0.00634765625,
+  "tolerance": 0.001,
+  "rel_tolerance": 1e-05,
+  "worst_ratio": 0.2190665083180922
+ },
+ "timing": {
+  "threads": 2,
+  "spinning": false,
+  "runs": 50,
+  "median_ms_one_sample": 0.926
+ }
+}
