@@ -79,6 +79,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v36](versions/justin_v36) | 2026-11-29 | v35 + an opening term from a value network learned from the champion's games (weight 0.5) | vs v25, 400 games: 73.5% (v35: 71.1%); paired vs v35: +2.4 points (-2.5..+7.2); SPRT vs v35: 88 games, 20W 44D 24L = 47.7% | not adopted (gain not proven; the SPRT against v35 rejected it) |
 | [justin_v37](versions/justin_v37) | 2026-11-30 | v35 + information-set search: the opponent's replies follow what the opponent can see, and our second move follows what we would see (switch off by default) | offline no-harm check failed twice (bench -0.0017, lower bound -0.0031; the limit was -0.002) | dropped before any match (with the switch off it plays as v35) |
 | [justin_v38](versions/justin_v38) | 2026-11-30 | v35 + passed-pawn race terms for pawns the opponent cannot see, and quiet promotions in the search | SPRT vs v35: 352 games, 77W 196D 79L = 49.7% (about -2 Elo) | rejected |
+| [justin_v40](versions/justin_v40) | 2026-12-05 | v35 + piece-square tables at the search leaves | speed check failed: the search became 2.5 times slower (the limit was 1.5); boards finished per move 92% -> 76% | stopped before any match |
 <!-- TIMELINE END -->
 
 ## What the folders contain

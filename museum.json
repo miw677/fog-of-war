@@ -775,6 +775,34 @@
         "test_v35.py",
         "test_v38.py"
       ]
+    },
+    {
+      "num": 40,
+      "name": "justin_v40",
+      "source": "bots/safe_v40",
+      "source_commit": "e9dbe209328d0cfcb8cb260f0bc2a608605865e1",
+      "date": "2026-12-05T10:53:00-05:00",
+      "idea": "v35 + piece-square tables at the search leaves",
+      "test": "speed check failed: the search became 2.5 times slower (the limit was 1.5); boards finished per move 92% -> 76%",
+      "verdict": "stopped before any match",
+      "arena": "",
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py",
+        "test_v40.py"
+      ]
     }
   ]
 }
