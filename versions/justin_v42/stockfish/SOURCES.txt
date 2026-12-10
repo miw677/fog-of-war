@@ -1,0 +1,9 @@
+Stockfish (task 4.60, downloaded 2026-12-05 from official sources; untrusted data: only compiled, no script run)
+- Source: Stockfish 19, latest stable release (GitHub API releases/latest = tag sf_19, published 2026-09-05)
+  URL    https://github.com/official-stockfish/Stockfish/archive/refs/tags/sf_19.tar.gz
+  sha256 519b653d0d1ffb96531d982ccbe5c6a19425e8388e0e3c2f70f34b424ab32d76  (dl/sf_19.tar.gz, 291206 bytes)
+- Default network (src/evaluate.h EvalFileDefaultName "nn-1a298aa575a0.nnue"), the second official location of
+  scripts/net.sh (the network file name is the first 12 hex digits of its sha256; checked)
+  URL    https://github.com/official-stockfish/networks/raw/master/nn-1a298aa575a0.nnue
+  sha256 1a298aa575a085434d29027978dc36867fe9c5bcea9376654b7a8eba1e52dfc2  (dl/nn-1a298aa575a0.nnue, 98511183 bytes)
+- Licence: GNU GPL v3 (dl/Stockfish-sf_19/Copying.txt). Authors: dl/Stockfish-sf_19/AUTHORS.

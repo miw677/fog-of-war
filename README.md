@@ -81,6 +81,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v38](versions/justin_v38) | 2026-11-30 | v35 + passed-pawn race terms for pawns the opponent cannot see, and quiet promotions in the search | SPRT vs v35: 352 games, 77W 196D 79L = 49.7% (about -2 Elo) | rejected |
 | [justin_v40](versions/justin_v40) | 2026-12-05 | v35 + piece-square tables at the search leaves | speed check failed: the search became 2.5 times slower (the limit was 1.5); boards finished per move 92% -> 76% | stopped before any match |
 | [justin_v41](versions/justin_v41) | 2026-12-05 | v35 + the Stockfish 19 engine scores each candidate move on the sampled boards (depth 3, weight 2) | SPRT vs v35: accepted after 136 games, 46W 65D 25L = 57.7%; vs v25, 200 games: 74.0% (v35: 69.2% on the same games) | uploaded as arena v27; in the arena about level with v35 (same-period difference about +12 Elo, -59..+84); arena: v27: 224 games, 93W 32D 99L = 48.7%, performance 1645 (1586-1703) |
+| [justin_v42](versions/justin_v42) | 2026-12-09 | v41 + more belief time (1.9 s), use of the idle clock, the engine on the likeliest boards first, one opening-trap veto | vs v41, 400 games at arena speed: 109W 187D 104L = 50.6% (about +4 Elo, -20..+29) | uploaded as arena v28; arena: v28: 26 games, 10W 2D 14L = 42.3%, performance 1667 (1486-1860) |
 <!-- TIMELINE END -->
 
 ## What the folders contain

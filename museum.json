@@ -835,6 +835,38 @@
         "test_v35.py",
         "test_v41.py"
       ]
+    },
+    {
+      "num": 42,
+      "name": "justin_v42",
+      "source": "bots/safe_v42",
+      "source_commit": "e9dbe209328d0cfcb8cb260f0bc2a608605865e1",
+      "date": "2026-12-09T21:08:00-05:00",
+      "idea": "v41 + more belief time (1.9 s), use of the idle clock, the engine on the likeliest boards first, one opening-trap veto",
+      "test": "vs v41, 400 games at arena speed: 109W 187D 104L = 50.6% (about +4 Elo, -20..+29)",
+      "verdict": "uploaded as arena v28",
+      "arena": "v28: 26 games, 10W 2D 14L = 42.3%, performance 1667 (1486-1860)",
+      "zip_sha256": "78962bcc70aafe35ca9e04570ad59980548b71fefb69ab49dd82184e67b684e3",
+      "zip_only": [
+        "stockfish/nn-1a298aa575a0.nnue"
+      ],
+      "translated": [
+        "belief.py",
+        "bot.py",
+        "test_belief.py",
+        "test_bot.py",
+        "test_v20.py",
+        "test_v23.py",
+        "test_v25.py",
+        "test_v28.py",
+        "test_v29.py",
+        "test_v30.py",
+        "test_v31.py",
+        "test_v33.py",
+        "test_v34.py",
+        "test_v35.py",
+        "test_v41.py"
+      ]
     }
   ]
 }
