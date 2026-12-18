@@ -9,7 +9,7 @@
       "idea": "Starter-kit random bot + 8 scoring rules: king safety, fair trades, fog danger",
       "test": "vs baseline.py, 200 games: 80.2% (75-86); vs random, 200 games: 97.5% (95-100)",
       "verdict": "first bot (missed the 90% goal vs baseline.py); uploaded as arena v4",
-      "arena": "v4: 92 games, 17W 2D 73L = 19.6% (12.7-28.8), performance ~1139",
+      "arena": "v4: 92 games, 17W 2D 73L = 19.6%, performance 1134 (995-1288)",
       "zip_sha256": "a11a2c3a97a49ae8759bbf96ba866736d0bc6a080dd016d6e3993fe886ff6ddf",
       "translated": [
         "bot.py",
@@ -25,7 +25,7 @@
       "idea": "v1 + particle-filter belief of hidden enemy pieces; moves checked on 48 guessed boards",
       "test": "vs v1, 200 games: 93.2% (90.0-96.5); vs baseline.py, 200 games: 99.0% (98-100)",
       "verdict": "new best; uploaded as arena v5",
-      "arena": "v5: 106 games, 43W 9D 54L = 44.8% (35.7-54.3), performance ~1409",
+      "arena": "v5: 106 games, 43W 9D 54L = 44.8%, performance 1408 (1293-1524)",
       "zip_sha256": "f91e3303e8a9640b19fd698a105afd8abfb7778dec9b352c0e44b6687a9ad0ca",
       "translated": [
         "belief.py",
@@ -61,7 +61,7 @@
       "idea": "v3 + clock-based thinking time, two search bug fixes, avoid repetition when ahead",
       "test": "vs v2, 200 games at 180+2: 69.2% (63.6-74.9), ~+141 Elo (+97..+190)",
       "verdict": "new best; uploaded as arena v10",
-      "arena": "v10: 94 games, 40W 5D 49L = 45.2%, performance ~1456",
+      "arena": "v10: 94 games, 40W 5D 49L = 45.2%, performance 1454 (1345-1563)",
       "zip_sha256": "7e0ac022169c7a943ab935dc7df0636f5475768feab46e47f22e4c283a8189d3",
       "translated": [
         "belief.py",
@@ -219,7 +219,7 @@
       "idea": "v12 + exact speed-ups (same moves, faster); repetition rule back to v9's",
       "test": "vs v9, 400 games: 51.1% (47.2-55.1), +8 Elo (-20..+35); later vs v4, 400 games: 57.5% (53.3-61.7), +53 Elo (+23..+83)",
       "verdict": "new best; uploaded as arena v17",
-      "arena": "v17: about 62 games, 27W 5D 30L = 47.6%, performance ~1439",
+      "arena": "v17: 64 games, 27W 7D 30L = 47.7%, performance 1494 (1386-1604)",
       "zip_sha256": "9635341a3f27071526614afe9b36a998b37cd4b26784e14216fd5377a6fbeb22",
       "translated": [
         "belief.py",
@@ -344,7 +344,7 @@
       "idea": "v13 + position terms for quiet moves: piece-square tables, castling rights, no early queen/rook",
       "test": "vs v13, 400 games: 54.6% (50.7-58.5), ~+32 Elo",
       "verdict": "new best; uploaded as arena v18",
-      "arena": "v18: 66 games, 30W 2D 34L = 47.0% (35.4-58.8), performance ~1470; last note: 80 games, 43.8% (33.4-54.7), performance ~1450; final total unclear",
+      "arena": "v18: 88 games, 36W 4D 48L = 43.2%, performance 1466 (1360-1570)",
       "zip_sha256": "334254bc04bd255bb4cc5bb98c83c72111b0054780a9eea6397ff4612a6a45d5",
       "translated": [
         "belief.py",
@@ -402,7 +402,7 @@
       "idea": "v20 + penalty for pawn moves that weaken our king's pawn shield",
       "test": "vs v20, 400 games: 53.0% (49.2-56.8), ~+21 Elo (-6..+48)",
       "verdict": "adopted by rule (b) (score >= 50%, 58% fewer shield-breaking pawn moves); uploaded as arena v19",
-      "arena": "v19: 8 games, 4W 1D 3L, performance ~1530 (last note); replaced by v20 after 'a dozen or so' games; final record unclear",
+      "arena": "v19: 14 games, 8W 1D 5L = 60.7%, performance 1549 (1290-1803)",
       "zip_sha256": "ccfcc3a75ce1858b249b008585c239ffe81700941d1ae03f7723eec3d3e1f5e7",
       "translated": [
         "belief.py",
@@ -441,7 +441,7 @@
       "idea": "v23 + the C++ search from v24 (faster, two half-moves deeper)",
       "test": "vs v23, 400 games: 54.6% (50.7-58.6), ~+32 Elo",
       "verdict": "new best; uploaded as arena v20",
-      "arena": "v20: 62 games, 32W 3D 27L = 54.0% (41.8-65.8), performance ~1546 when a teammate's v21 replaced it; it played again from 11/27 ~15:35 until v22, so its final total is unclear",
+      "arena": "v20: 114 games, 58W 7D 49L = 53.9%, performance 1530 (1437-1624)",
       "zip_sha256": "0dcb7179791ba8afb5ad93254cb8f671532e70c6626cab6996ee315905e59ca1",
       "translated": [
         "belief.py",
@@ -571,7 +571,7 @@
       "idea": "v30 code (v28-v30 terms off) + move hints from a network copying the #1 team",
       "test": "vs v25, 400 games: 62.9% (59.0-66.8), ~+92 Elo (+63..+121)",
       "verdict": "new best (~+92 Elo); uploaded as arena v22",
-      "arena": "v22 (final): 64 games, 37W 3D 24L = 60.2%, performance ~1619",
+      "arena": "v22: 64 games, 37W 3D 24L = 60.2%, performance 1599 (1458-1735)",
       "zip_sha256": "810ff5e89c89f29914494828e0e7b462a4121f375883dc4e903bb6452a1c5376",
       "translated": [
         "belief.py",
@@ -620,7 +620,7 @@
       "idea": "v32 + the champion network also predicts opponent moves inside the belief",
       "test": "vs v25, 400 games: 69.0% (65.4-72.6); paired vs v31: +6.1 points (+0.8..+11.4)",
       "verdict": "new best; uploaded as arena v23",
-      "arena": "v23 (final): 24 games, 19W 0D 5L = 79.2%, performance ~1755",
+      "arena": "v23: 26 games, 19W 0D 7L = 73.1%, performance 1720 (1484-1925)",
       "zip_sha256": "9dcc6ddd4b5eeb7a2273f8b419bce84dd502c9286b425cb148a0ed634d95ff5e",
       "translated": [
         "belief.py",
@@ -673,7 +673,7 @@
       "idea": "v34 with a retrained opponent network (games of 30 teams we often meet added)",
       "test": "vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1)",
       "verdict": "chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25",
-      "arena": "v25 (still live): 38 games, 29W 1D 8L = 77.6%, performance ~1653 at 2026-11-29 20:27 EST",
+      "arena": "v25: 1,338 games, 611W 180D 547L = 52.4% (last check, 2026-12-11); performance 1663 (1636-1689) over its first 1,238 games",
       "zip_sha256": "86561a29799cefc43abbfe37f18161f7ee2b6b5114b8a0bc85427a0aaea71490",
       "translated": [
         "belief.py",
