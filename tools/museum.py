@@ -9,12 +9,18 @@ kept outside this repo (the repo is English only); a translated Python file must
 syntax tree once strings are masked. museum.json keeps one record per version, and README.md's
 timeline table is rebuilt from it.
 
+A version whose folder was never committed can be copied from its working folder (--dir; build
+products such as __pycache__, *.pyc, *.so and *.o are left out). Files that exist only in the
+arena ZIP, such as a large engine network, can be included with --zip-extra.
+
 Usage (run from the museum repo):
   python3 tools/museum.py add --dev ~/FogOfWar --num 36 --date 2026-11-29T05:40:00-05:00 \\
       --idea "v35 + ..." --test "..." --verdict "..." [--arena "..."] \\
-      [--zip ~/FogOfWar/bots/safe_v36.zip] [--src bots/safe_v36] \\
+      [--zip ~/FogOfWar/bots/safe_v36.zip [--zip-extra]] [--src bots/safe_v36] [--dir] \\
       [--commit <dev commit>] [--patch logs/x.patch --src bots/<parent>]
-      [--trailer "Co-Authored-By: ..."] [--no-commit]
+      [--trailer TEXT] [--no-commit]
+  python3 tools/museum.py set --num 35 [--idea ...] [--test ...] [--verdict ...] [--arena ...]
+                                            change a record and rebuild the README timeline
   python3 tools/museum.py render            rebuild the README timeline from museum.json
   python3 tools/museum.py check --dev ~/FogOfWar
                                             every folder still matches its source (and ZIP)
@@ -127,7 +133,9 @@ def name_of(num):
 
 
 def git(dev, *args, binary=False):
-    out = subprocess.run(['git', '-C', dev, *args], capture_output=True, check=True)
+    # read-only use of the development repository: --no-optional-locks keeps even `git status` from
+    # rewriting its index
+    out = subprocess.run(['git', '--no-optional-locks', '-C', dev, *args], capture_output=True, check=True)
     return out.stdout if binary else out.stdout.decode()
 
 
@@ -162,6 +170,25 @@ def source_files(dev, commit, src):
     return files
 
 
+BUILD_PRODUCTS = ('.pyc', '.so', '.o')
+
+
+def folder_files(path):
+    """{relative path: bytes} of a working folder on disk, without build products."""
+    files = {}
+    for base, dirs, names in os.walk(path):
+        dirs[:] = [d for d in dirs if d != '__pycache__']
+        for n in names:
+            if n.endswith(BUILD_PRODUCTS):
+                continue
+            full = os.path.join(base, n)
+            if os.path.islink(full) or not os.path.isfile(full):
+                raise SystemExit(f'STOP: {full} is not a plain file')
+            with open(full, 'rb') as f:
+                files[os.path.relpath(full, path)] = f.read()
+    return files
+
+
 def zip_files(path):
     with zipfile.ZipFile(path) as z:
         names = [n for n in z.namelist() if not n.endswith('/')]
@@ -172,10 +199,12 @@ def zip_files(path):
         return {n[len(strip):]: z.read(n) for n in names}
 
 
-def apply_zip(files, zpath):
-    """Check that the ZIP equals the source apart from run.sh; return the files with its run.sh."""
+def apply_zip(files, zpath, extra=False):
+    """Check that the ZIP equals the source apart from run.sh; return the files with its run.sh.
+    With extra, files that exist only in the ZIP are added too (else they stop the copy)."""
     packed = zip_files(zpath)
-    problems = [f'only in the ZIP: {n}' for n in packed if n not in files]
+    only = sorted(n for n in packed if n not in files)
+    problems = [] if extra else [f'only in the ZIP: {n}' for n in only]
     problems += [f'differs: {n}' for n in packed if n in files and n != 'run.sh' and packed[n] != files[n]]
     if 'run.sh' not in packed:
         problems.append('the ZIP has no run.sh')
@@ -183,6 +212,8 @@ def apply_zip(files, zpath):
         raise SystemExit('STOP: the ZIP does not match the source folder:\n  ' + '\n  '.join(problems))
     out = dict(files)
     out['run.sh'] = packed['run.sh']
+    for n in only:
+        out[n] = packed[n]
     return out
 
 
@@ -242,13 +273,21 @@ def add(args):
     dest = os.path.join(ROOT, 'versions', name)
     if os.path.exists(dest):
         raise SystemExit(f'STOP: {dest} exists')
-    if git(dev, 'status', '--porcelain', '--', src).strip():
-        raise SystemExit(f'STOP: {src} has uncommitted changes in {dev}; commit the version there first')
-    commit = git(dev, 'rev-parse', args.commit).strip()
-    files = source_files(dev, commit, src)
+    if args.dir:
+        if git(dev, 'ls-files', '--', src).strip():
+            raise SystemExit(f'STOP: {src} has committed files; copy it from a commit instead of --dir')
+        commit = None
+        files = folder_files(os.path.join(dev, src))
+    else:
+        if git(dev, 'status', '--porcelain', '--', src).strip():
+            raise SystemExit(f'STOP: {src} has uncommitted changes in {dev}; commit the version there first')
+        commit = git(dev, 'rev-parse', args.commit).strip()
+        files = source_files(dev, commit, src)
     record = {'num': args.num, 'name': name, 'source': src, 'source_commit': commit,
               'date': args.date, 'idea': args.idea, 'test': args.test, 'verdict': args.verdict,
               'arena': args.arena or ''}
+    if args.dir:
+        record['source_kind'] = 'working folder (never committed)'
     if args.patch:
         ppath = os.path.join(dev, args.patch)
         with open(ppath, 'rb') as f:
@@ -258,7 +297,10 @@ def add(args):
         zpath = os.path.expanduser(args.zip)
         with open(zpath, 'rb') as f:
             record['zip_sha256'] = sha256(f.read())
-        files = apply_zip(files, zpath)
+        before = set(files)
+        files = apply_zip(files, zpath, extra=args.zip_extra)
+        if args.zip_extra:
+            record['zip_only'] = sorted(set(files) - before)
     table = load_table(args.translations)
     translated = translate_checked(files, table, name)
     record['translated'] = sorted(rel for rel in files if translated[rel] != files[rel])
@@ -268,18 +310,27 @@ def add(args):
     data['versions'] = [v for v in data['versions'] if v['num'] != args.num] + [record]
     save(data)
     render()
-    print(f'added {name}: {len(files)} files from {src} at {commit[:10]}'
-          + (f", run.sh from the ZIP (sha256 {record['zip_sha256'][:12]})" if args.zip else ''))
+    where = 'its working folder' if args.dir else commit[:10]
+    print(f'added {name}: {len(files)} files from {src} at {where}'
+          + (f", run.sh from the ZIP (sha256 {record['zip_sha256'][:12]})" if args.zip else '')
+          + (f", ZIP-only files {record['zip_only']}" if record.get('zip_only') else ''))
     if args.no_commit:
         return
     subprocess.run(['git', '-C', ROOT, 'add', '--', os.path.join('versions', name), 'museum.json', 'README.md'],
                    check=True)
-    lines = [f'{name}: {args.idea}', '', f'Source: {src} at development commit {commit[:10]}.']
+    if args.dir:
+        source_line = (f'Source: {src}, a working folder that was never committed in the development repository '
+                       f'(build products left out).')
+    else:
+        source_line = f'Source: {src} at development commit {commit[:10]}.'
+    lines = [f'{name}: {args.idea}', '', source_line]
     if args.patch:
         lines.append(f"Rebuilt by applying {args.patch} (sha256 {record['patch_sha256'][:16]}...), because the "
                      f"version's own folder was deleted during development.")
     if args.zip:
         lines.append(f"run.sh from the arena ZIP (sha256 {record['zip_sha256'][:16]}...).")
+    if record.get('zip_only'):
+        lines.append(f"Files that exist only in the ZIP, added from it: {', '.join(record['zip_only'])}.")
     if record['translated']:
         lines.append(f"Comments and docstrings translated from Chinese to English in {len(record['translated'])} "
                      f"files (code unchanged: same syntax tree with strings masked).")
@@ -311,7 +362,14 @@ def check(args):
                     bad += 1
     for v in load()['versions']:
         dest = os.path.join(ROOT, 'versions', v['name'])
-        want = source_files(dev, v['source_commit'], v['source'])
+        if v.get('source_kind'):
+            folder = os.path.join(dev, v['source'])
+            if not os.path.isdir(folder):
+                print(f"{v['name']}: {folder} not found; skipped")
+                continue
+            want = folder_files(folder)
+        else:
+            want = source_files(dev, v['source_commit'], v['source'])
         if v.get('patch'):
             ppath = os.path.join(dev, v['patch'])
             if not os.path.exists(ppath):
@@ -329,7 +387,7 @@ def check(args):
                     if sha256(f.read()) != v['zip_sha256']:
                         print(f"{v['name']}: {zpath} changed since it was added")
                         bad += 1
-                want = apply_zip(want, zpath)
+                want = apply_zip(want, zpath, extra=bool(v.get('zip_only')))
             else:
                 print(f"{v['name']}: {zpath} not found; checking the copied run.sh is skipped")
                 with open(os.path.join(dest, 'run.sh'), 'rb') as f:
@@ -351,6 +409,21 @@ def check(args):
     sys.exit(1 if bad else 0)
 
 
+def set_record(args):
+    data = load()
+    hits = [v for v in data['versions'] if v['num'] == args.num]
+    if not hits:
+        raise SystemExit(f'STOP: no version {args.num} in museum.json')
+    for field in ('idea', 'test', 'verdict', 'arena'):
+        value = getattr(args, field)
+        if value is not None:
+            if CJK.search(value):
+                raise SystemExit(f'STOP: {field} has Chinese text')
+            hits[0][field] = value
+    save(data)
+    render()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='cmd', required=True)
@@ -359,6 +432,8 @@ def main():
     a.add_argument('--num', type=int, required=True)
     a.add_argument('--src')
     a.add_argument('--zip')
+    a.add_argument('--zip-extra', action='store_true', help='also copy files that exist only in the ZIP')
+    a.add_argument('--dir', action='store_true', help='copy a never-committed working folder (no build products)')
     a.add_argument('--commit', default='HEAD', help='development commit to copy from (default HEAD)')
     a.add_argument('--patch', help='saved diff (path inside the dev repo) to apply on top of --src')
     a.add_argument('--patch-strip', type=int, default=2, help='patch -p level (default 2: bots/<folder>/...)')
@@ -370,6 +445,10 @@ def main():
     a.add_argument('--trailer', action='append')
     a.add_argument('--translations', default=DEFAULT_TABLE, help='line table zh -> en (kept outside the repo)')
     a.add_argument('--no-commit', action='store_true')
+    s = sub.add_parser('set')
+    s.add_argument('--num', type=int, required=True)
+    for field in ('idea', 'test', 'verdict', 'arena'):
+        s.add_argument(f'--{field}')
     sub.add_parser('render')
     c = sub.add_parser('check')
     c.add_argument('--dev', required=True)
@@ -377,6 +456,8 @@ def main():
     args = parser.parse_args()
     if args.cmd == 'add':
         add(args)
+    elif args.cmd == 'set':
+        set_record(args)
     elif args.cmd == 'render':
         render()
     else:
