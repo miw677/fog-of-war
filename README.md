@@ -2,7 +2,8 @@
 
 This repo holds every version of the bot that Justin built for the Fog of War chess arena of MIT 6.7980 (team Fogbreakers). It starts with the first rule-based bot (2026-11-16) and ends with the last version (2026-12-09). Each version has its own folder.
 
-- **Final arena bot:** [justin_v35](versions/justin_v35) (arena version v25). It went live on 2026-11-29 and played 1,338 games, more than any other version of the team. The later versions did not clearly beat it, so it was back in the arena at the end.
+- **Final arena bot:** [justin_v35](versions/justin_v35) (arena version v25). It went live on 2026-11-29 and played 1,376 games, more than any other version of the team. The later versions did not clearly beat it, so it was back in the arena at the end.
+- **Team report:** [report/Fogbreakers_final_report.pdf](report/Fogbreakers_final_report.pdf), the final report of our team of five, exactly as it was submitted.
 - **Versions:** justin_v01 to justin_v42. Twelve of them played in the arena. Most of the others were careful experiments that did not pass their test rules, which we wrote down before each test.
 - **v19:** it failed an offline check, and its folder was deleted during development. justin_v19 is rebuilt from the patch we kept.
 - **v39:** it was planned but never built, because its first offline check failed. There is no justin_v39.
@@ -24,7 +25,7 @@ This repo holds every version of the bot that Justin built for the Fog of War ch
 5. **Learning from the champion (v31 to v35, 11/27 to 11/28).**
    - v31: a network that imitates Greek Gift, the arena's #1 team, gives move hints. About +92 Elo. Arena v22.
    - v33: the same network also predicts the opponent's moves inside the belief. Arena v23, 73% in 26 games.
-   - v34 and v35: an opponent network retrained on the games of 30 teams. v35 became arena v25, our most-played version: 1,338 games, 611 wins, 180 draws and 547 losses.
+   - v34 and v35: an opponent network retrained on the games of 30 teams. v35 became arena v25, our most-played version: 1,376 games, 629 wins, 183 draws and 564 losses.
 6. **After v35 (v36 to v42, 11/29 to 12/9).** None of these clearly beat v35.
    - v36: an opening term from a value network learned from the champion's games. +2.4 points in 400 games, which is not significant, and 47.7% in 88 games against v35.
    - v37: information-set search. The opponent's replies follow what the opponent can see, and our next move follows what we would see. It failed its no-harm check twice and was dropped.
@@ -75,7 +76,7 @@ Arena version numbers (v4, v5, v10, ...) are shared by the whole team. The numbe
 | [justin_v32](versions/justin_v32) | 2026-11-28 | v31 with version 2 of the champion network (more training data) | vs v31, 400 games: 51.6% (47.5-55.7), ~+11 Elo (-17..+40) | not adopted (gain not proven); base for v33 |
 | [justin_v33](versions/justin_v33) | 2026-11-28 | v32 + the champion network also predicts opponent moves inside the belief | vs v25, 400 games: 69.0% (65.4-72.6); paired vs v31: +6.1 points (+0.8..+11.4) | new best; uploaded as arena v23; arena: v23: 26 games, 19W 0D 7L = 73.1%, performance 1720 (1484-1925) |
 | [justin_v34](versions/justin_v34) | 2026-11-28 | v33 + opponent network: the champion network retrained on its opponents' moves | vs v25, 400 games: 70.6% (67.2-74.1); paired vs v33: +1.6 points (-3.1..+6.4) | met the 'no worse' rule; ZIP checked but never uploaded (v35 chosen) |
-| [justin_v35](versions/justin_v35) | 2026-11-28 | v34 with a retrained opponent network (games of 30 teams we often meet added) | vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1) | chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25; arena: v25: 1,338 games, 611W 180D 547L = 52.4% (last check, 2026-12-11); performance 1663 (1636-1689) over its first 1,238 games |
+| [justin_v35](versions/justin_v35) | 2026-11-28 | v34 with a retrained opponent network (games of 30 teams we often meet added) | vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1) | chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25; arena: v25: 1,376 games, 629W 183D 564L = 52.4% (check of 2026-12-13, as in the team report); performance 1663 (1636-1689) over its first 1,238 games |
 | [justin_v36](versions/justin_v36) | 2026-11-29 | v35 + an opening term from a value network learned from the champion's games (weight 0.5) | vs v25, 400 games: 73.5% (v35: 71.1%); paired vs v35: +2.4 points (-2.5..+7.2); SPRT vs v35: 88 games, 20W 44D 24L = 47.7% | not adopted (gain not proven; the SPRT against v35 rejected it) |
 | [justin_v37](versions/justin_v37) | 2026-11-30 | v35 + information-set search: the opponent's replies follow what the opponent can see, and our second move follows what we would see (switch off by default) | offline no-harm check failed twice (bench -0.0017, lower bound -0.0031; the limit was -0.002) | dropped before any match (with the switch off it plays as v35) |
 | [justin_v38](versions/justin_v38) | 2026-11-30 | v35 + passed-pawn race terms for pawns the opponent cannot see, and quiet promotions in the search | SPRT vs v35: 352 games, 77W 196D 79L = 49.7% (about -2 Elo) | rejected |

@@ -673,7 +673,7 @@
       "idea": "v34 with a retrained opponent network (games of 30 teams we often meet added)",
       "test": "vs v25, 400 games: 71.1% (67.6-74.7); paired vs v34: +0.5 points (-4.1..+5.1)",
       "verdict": "chosen over v34 (better offline opponent prediction; strength gain not proven); uploaded as arena v25",
-      "arena": "v25: 1,338 games, 611W 180D 547L = 52.4% (last check, 2026-12-11); performance 1663 (1636-1689) over its first 1,238 games",
+      "arena": "v25: 1,376 games, 629W 183D 564L = 52.4% (check of 2026-12-13, as in the team report); performance 1663 (1636-1689) over its first 1,238 games",
       "zip_sha256": "86561a29799cefc43abbfe37f18161f7ee2b6b5114b8a0bc85427a0aaea71490",
       "translated": [
         "belief.py",
