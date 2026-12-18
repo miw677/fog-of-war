@@ -4,7 +4,6 @@
     "base": 180,
     "increment": 2
   },
-  "workers": 2,
   "teams": [
     {
       "name": "baseline.py",

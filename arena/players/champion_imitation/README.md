@@ -63,7 +63,11 @@ Two tools in `tools/` make `policy.onnx`; see their docstrings and `--help` for 
    plus the value error. `--export bots/cc_v1/policy.onnx` writes the best epoch as ONNX, checks it
    against torch, and writes `policy.json` (settings and metrics) next to it.
 
-## Commands (from `~/FogOfWar`)
+## Commands (from the development workspace)
+
+These commands, the training scripts and test_cc.py belong to the development workspace and are not part of this
+repo. Here, the bot plays in the home arena; `python3 arena/match.py` plays single games with it.
+
 
 ```sh
 export PATH=~/.venvs/fow/bin:$PATH
