@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 libfowcore.so
+# the home arena's local data: database, replays, builds, uploads
+arena/data/

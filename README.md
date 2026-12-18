@@ -4,6 +4,7 @@ This repo holds every version of the bot that Justin built for the Fog of War ch
 
 - **Final arena bot:** [justin_v35](versions/justin_v35) (arena version v25). It went live on 2026-11-29 and played 1,376 games, more than any other version of the team. The later versions did not clearly beat it, so it was back in the arena at the end.
 - **Team report:** [report/Fogbreakers_final_report.pdf](report/Fogbreakers_final_report.pdf), the final report of our team of five, exactly as it was submitted.
+- **Home arena:** [arena/](arena) is a working copy of the course arena: its web app, its rules and its rating, with our bots as players. You can also upload new bots from the web page. See [arena/README.md](arena/README.md).
 - **Versions:** justin_v01 to justin_v42. Twelve of them played in the arena. Most of the others were careful experiments that did not pass their test rules, which we wrote down before each test.
 - **v19:** it failed an offline check, and its folder was deleted during development. justin_v19 is rebuilt from the patch we kept.
 - **v39:** it was planned but never built, because its first offline check failed. There is no justin_v39.

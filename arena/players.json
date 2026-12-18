@@ -1,0 +1,397 @@
+{
+  "_comment": "Players of the home arena. Set \"enabled\" to true to add a version; restart the arena to apply. Sources: museum:<version folder>, starter:<folder in arena/starter>, dir:<folder in the museum>.",
+  "time_control": {
+    "base": 180,
+    "increment": 2
+  },
+  "workers": 2,
+  "teams": [
+    {
+      "name": "baseline.py",
+      "id": "baseline",
+      "source": "starter:baseline",
+      "staff": true,
+      "fixed_rating": 1000,
+      "notes": [
+        "(baseline.py provided in the starting kit)"
+      ]
+    },
+    {
+      "name": "Champion imitation",
+      "id": "champion-imitation",
+      "source": "dir:arena/players/champion_imitation",
+      "notes": [
+        "A network trained to copy the course arena's #1 team from its public games"
+      ]
+    },
+    {
+      "name": "justin_v01",
+      "id": "justin-v01",
+      "source": "museum:justin_v01",
+      "enabled": true,
+      "notes": [
+        "Course arena v4"
+      ]
+    },
+    {
+      "name": "justin_v02",
+      "id": "justin-v02",
+      "source": "museum:justin_v02",
+      "enabled": true,
+      "notes": [
+        "Course arena v5"
+      ]
+    },
+    {
+      "name": "justin_v03",
+      "id": "justin-v03",
+      "source": "museum:justin_v03",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v04",
+      "id": "justin-v04",
+      "source": "museum:justin_v04",
+      "enabled": true,
+      "notes": [
+        "Course arena v10"
+      ]
+    },
+    {
+      "name": "justin_v05",
+      "id": "justin-v05",
+      "source": "museum:justin_v05",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v06",
+      "id": "justin-v06",
+      "source": "museum:justin_v06",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v07",
+      "id": "justin-v07",
+      "source": "museum:justin_v07",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v08",
+      "id": "justin-v08",
+      "source": "museum:justin_v08",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v09",
+      "id": "justin-v09",
+      "source": "museum:justin_v09",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v10",
+      "id": "justin-v10",
+      "source": "museum:justin_v10",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v11",
+      "id": "justin-v11",
+      "source": "museum:justin_v11",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v12",
+      "id": "justin-v12",
+      "source": "museum:justin_v12",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v13",
+      "id": "justin-v13",
+      "source": "museum:justin_v13",
+      "enabled": true,
+      "notes": [
+        "Course arena v17"
+      ]
+    },
+    {
+      "name": "justin_v14",
+      "id": "justin-v14",
+      "source": "museum:justin_v14",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v15",
+      "id": "justin-v15",
+      "source": "museum:justin_v15",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v16",
+      "id": "justin-v16",
+      "source": "museum:justin_v16",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v17",
+      "id": "justin-v17",
+      "source": "museum:justin_v17",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v18",
+      "id": "justin-v18",
+      "source": "museum:justin_v18",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v19",
+      "id": "justin-v19",
+      "source": "museum:justin_v19",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v20",
+      "id": "justin-v20",
+      "source": "museum:justin_v20",
+      "enabled": true,
+      "notes": [
+        "Course arena v18"
+      ]
+    },
+    {
+      "name": "justin_v21",
+      "id": "justin-v21",
+      "source": "museum:justin_v21",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v22",
+      "id": "justin-v22",
+      "source": "museum:justin_v22",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v23",
+      "id": "justin-v23",
+      "source": "museum:justin_v23",
+      "enabled": true,
+      "notes": [
+        "Course arena v19"
+      ]
+    },
+    {
+      "name": "justin_v24",
+      "id": "justin-v24",
+      "source": "museum:justin_v24",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v25",
+      "id": "justin-v25",
+      "source": "museum:justin_v25",
+      "enabled": true,
+      "notes": [
+        "Course arena v20"
+      ]
+    },
+    {
+      "name": "justin_v26",
+      "id": "justin-v26",
+      "source": "museum:justin_v26",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v27",
+      "id": "justin-v27",
+      "source": "museum:justin_v27",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v28",
+      "id": "justin-v28",
+      "source": "museum:justin_v28",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v29",
+      "id": "justin-v29",
+      "source": "museum:justin_v29",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v30",
+      "id": "justin-v30",
+      "source": "museum:justin_v30",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v31",
+      "id": "justin-v31",
+      "source": "museum:justin_v31",
+      "enabled": true,
+      "notes": [
+        "Course arena v22"
+      ]
+    },
+    {
+      "name": "justin_v32",
+      "id": "justin-v32",
+      "source": "museum:justin_v32",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v33",
+      "id": "justin-v33",
+      "source": "museum:justin_v33",
+      "enabled": true,
+      "notes": [
+        "Course arena v23"
+      ]
+    },
+    {
+      "name": "justin_v34",
+      "id": "justin-v34",
+      "source": "museum:justin_v34",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v35",
+      "id": "justin-v35",
+      "source": "museum:justin_v35",
+      "enabled": true,
+      "notes": [
+        "Course arena v25"
+      ]
+    },
+    {
+      "name": "justin_v36",
+      "id": "justin-v36",
+      "source": "museum:justin_v36",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v37",
+      "id": "justin-v37",
+      "source": "museum:justin_v37",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v38",
+      "id": "justin-v38",
+      "source": "museum:justin_v38",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v40",
+      "id": "justin-v40",
+      "source": "museum:justin_v40",
+      "enabled": false,
+      "notes": [
+        "Not played in the course arena"
+      ]
+    },
+    {
+      "name": "justin_v41",
+      "id": "justin-v41",
+      "source": "museum:justin_v41",
+      "enabled": true,
+      "notes": [
+        "Course arena v27"
+      ]
+    },
+    {
+      "name": "justin_v42",
+      "id": "justin-v42",
+      "source": "museum:justin_v42",
+      "enabled": true,
+      "notes": [
+        "Course arena v28"
+      ]
+    }
+  ]
+}

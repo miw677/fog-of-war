@@ -1,0 +1,1876 @@
+{
+  "components": {
+    "schemas": {
+      "ApiErrorBody": {
+        "additionalProperties": false,
+        "description": "Application JSON error response.",
+        "properties": {
+          "error": {
+            "description": "Human-readable error message. Query-extraction and proxy errors may use a different content type.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      },
+      "CompletedStatus": {
+        "description": "Status of a completed game.",
+        "enum": [
+          "completed"
+        ],
+        "type": "string"
+      },
+      "Direction": {
+        "description": "Direction of a protocol exchange: input is arena to bot; output is bot to arena.",
+        "enum": [
+          "input",
+          "output"
+        ],
+        "type": "string"
+      },
+      "FailureReport": {
+        "additionalProperties": false,
+        "description": "One sanitized recorded failure. All fields below are returned; a null `atMs` means no timestamp was recorded. Text fields are plain text, never HTML.",
+        "properties": {
+          "atMs": {
+            "description": "Elapsed milliseconds at the failure, when recorded.",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "clockSeconds": {
+            "description": "Remaining time in seconds for the failing side.",
+            "format": "double",
+            "type": "number"
+          },
+          "code": {
+            "description": "Machine-readable failure category, such as `time_limit`. Accept unknown codes.",
+            "type": "string"
+          },
+          "expected": {
+            "description": "Description of the expected protocol response.",
+            "type": "string"
+          },
+          "hint": {
+            "description": "Explanation intended to help diagnose the failure.",
+            "type": "string"
+          },
+          "observation": {
+            "description": "Recorded 64-character observation using the `Frame` observation encoding, or null when unavailable.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phase": {
+            "$ref": "#/components/schemas/Phase",
+            "description": "`initialization`, `observation`, or `move`."
+          },
+          "ply": {
+            "description": "Half-move index when the failure occurred.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "received": {
+            "description": "Sanitized bot output associated with the failure; null if none was recorded.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "side": {
+            "$ref": "#/components/schemas/Side",
+            "description": "`white` or `black`; the bot that failed."
+          },
+          "title": {
+            "description": "Human-readable failure title.",
+            "type": "string"
+          },
+          "transcript": {
+            "description": "Bounded recent exchange associated with the failure.",
+            "items": {
+              "$ref": "#/components/schemas/TranscriptEvent"
+            },
+            "type": "array"
+          },
+          "truncated": {
+            "description": "Whether the recorded recent exchange was truncated.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "atMs",
+          "code",
+          "title",
+          "side",
+          "phase",
+          "ply",
+          "clockSeconds",
+          "observation",
+          "received",
+          "expected",
+          "hint",
+          "transcript",
+          "truncated"
+        ],
+        "type": "object"
+      },
+      "Frame": {
+        "additionalProperties": false,
+        "description": "One recorded position in `frames`. Every field below is present. The initial frame has `ply: 0`; later frames describe the position after the recorded move. Only completed games expose frames.",
+        "example": {
+          "black": "????????????????????????????????----------------pppppppprnbqkbnr",
+          "board": "RNBQKBNRPPPPPPPP--------------------------------pppppppprnbqkbnr",
+          "clocks": [
+            180.0,
+            180.0
+          ],
+          "move": null,
+          "ply": 0,
+          "white": "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+        },
+        "properties": {
+          "black": {
+            "description": "Black’s 64-character observation, with the same encoding. Square order is unchanged: do not reverse this string for Black’s perspective.",
+            "maxLength": 64,
+            "minLength": 64,
+            "type": "string"
+          },
+          "board": {
+            "description": "Exactly 64 characters in square order `a1, b1, …, h1, a2, …, h8`. Index = `8 * (rank - 1) + file`, where file is 0 for a through 7 for h. `PNBRQK` are White’s pawn, knight, bishop, rook, queen, king; lowercase letters are Black’s pieces. `-` means empty. This is the full true board.",
+            "maxLength": 64,
+            "minLength": 64,
+            "type": "string"
+          },
+          "clocks": {
+            "description": "Exactly two remaining times in seconds: index 0 is White, index 1 is Black. Fractional seconds are allowed. The initial frame holds starting times; later frames reflect elapsed move time and any increment.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "move": {
+            "description": "Move that led to this frame in UCI coordinate notation: source + destination, e.g. `e2e4`. Promotions append `q`, `r`, `b`, or `n`, e.g. `e7e8q`. Null in the initial frame. This is the recorded true move, not a player’s observation.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ply": {
+            "description": "Nonnegative half-move index. One ply is a move by one player; the initial position is 0.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "white": {
+            "description": "White’s 64-character observation, using the same square order and piece symbols as `board`. `?` is hidden; `-` is visibly empty. Do not treat hidden squares as empty.",
+            "maxLength": 64,
+            "minLength": 64,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ply",
+          "board",
+          "white",
+          "black",
+          "move",
+          "clocks"
+        ],
+        "type": "object"
+      },
+      "Game": {
+        "additionalProperties": false,
+        "description": "One completed-game row from `games`. Team names were recorded at play time. Played versions identify the bots used in this game; current versions can change later. All fields are present; nullable fields use `null` when unavailable.",
+        "properties": {
+          "black": {
+            "description": "Team names at play time.",
+            "type": "string"
+          },
+          "blackCurrentVersion": {
+            "description": "Current active versions; null means no active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "blackExternal": {
+            "description": "Current Black team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "blackPlayerId": {
+            "description": "Team IDs.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blackStaff": {
+            "description": "Current Black team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "blackSubmissionId": {
+            "description": "Played submission IDs.",
+            "type": "string"
+          },
+          "blackVersion": {
+            "description": "Played version numbers, when available.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "description": "ISO timestamp.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Stable eight-character game ID.",
+            "type": "string"
+          },
+          "plies": {
+            "description": "Number of half-moves played.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "reason": {
+            "description": "Sanitized termination reason.",
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/GameResult",
+            "description": "`1-0`, `0-1`, or `1/2-1/2`."
+          },
+          "white": {
+            "description": "Team names at play time.",
+            "type": "string"
+          },
+          "whiteCurrentVersion": {
+            "description": "Current active versions; null means no active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "whiteExternal": {
+            "description": "Current White team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "whitePlayerId": {
+            "description": "Team IDs.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whiteStaff": {
+            "description": "Current White team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "whiteSubmissionId": {
+            "description": "Played submission IDs.",
+            "type": "string"
+          },
+          "whiteVersion": {
+            "description": "Played version numbers, when available.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "whiteStaff",
+          "whiteExternal",
+          "blackStaff",
+          "blackExternal",
+          "id",
+          "white",
+          "black",
+          "result",
+          "reason",
+          "plies",
+          "createdAt",
+          "whitePlayerId",
+          "blackPlayerId",
+          "whiteSubmissionId",
+          "blackSubmissionId",
+          "whiteVersion",
+          "blackVersion",
+          "whiteCurrentVersion",
+          "blackCurrentVersion"
+        ],
+        "type": "object"
+      },
+      "GameDiagnostics": {
+        "additionalProperties": false,
+        "description": "Public diagnostics for a completed game. Raw stderr and infrastructure details are omitted.",
+        "properties": {
+          "game": {
+            "description": "Completed game ID.",
+            "type": "string"
+          },
+          "message": {
+            "description": "Human-readable report summary.",
+            "type": "string"
+          },
+          "protocol": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/Protocol",
+                "description": "Bounded protocol capture, or null when not recorded."
+              }
+            ]
+          },
+          "replayAvailable": {
+            "description": "Whether the completed replay is available.",
+            "type": "boolean"
+          },
+          "reports": {
+            "description": "Sanitized recorded failures; empty if none were recorded.",
+            "items": {
+              "$ref": "#/components/schemas/FailureReport"
+            },
+            "type": "array"
+          },
+          "state": {
+            "$ref": "#/components/schemas/CompletedStatus",
+            "description": "Always `completed`."
+          },
+          "warnings": {
+            "description": "Public capture warnings.",
+            "items": {
+              "$ref": "#/components/schemas/Warning"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "game",
+          "state",
+          "reports",
+          "warnings",
+          "message",
+          "replayAvailable",
+          "protocol"
+        ],
+        "type": "object"
+      },
+      "GameOrder": {
+        "enum": [
+          "asc",
+          "desc"
+        ],
+        "type": "string"
+      },
+      "GameResult": {
+        "description": "Final result from White’s perspective.",
+        "enum": [
+          "1-0",
+          "0-1",
+          "1/2-1/2"
+        ],
+        "type": "string"
+      },
+      "GameSort": {
+        "enum": [
+          "white",
+          "black",
+          "result",
+          "plies",
+          "played"
+        ],
+        "type": "string"
+      },
+      "GamesPage": {
+        "additionalProperties": false,
+        "description": "Sorted game search response. Keep all filters and sorting unchanged when passing nextCursor as cursor.",
+        "properties": {
+          "games": {
+            "description": "Completed games in this page.",
+            "items": {
+              "$ref": "#/components/schemas/Game"
+            },
+            "type": "array"
+          },
+          "nextCursor": {
+            "description": "Next page cursor, or null on the final page.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order": {
+            "$ref": "#/components/schemas/GameOrder",
+            "description": "Effective sort direction."
+          },
+          "playing": {
+            "description": "Unfiltered snapshot of up to 256 running matches; replace on refresh, do not append per page.",
+            "items": {
+              "$ref": "#/components/schemas/PlayingGame"
+            },
+            "type": "array"
+          },
+          "sort": {
+            "$ref": "#/components/schemas/GameSort",
+            "description": "Effective sort key."
+          },
+          "summary": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SearchSummary",
+                "description": "Totals for the entire search on the first page; null on later pages."
+              }
+            ]
+          }
+        },
+        "required": [
+          "games",
+          "playing",
+          "nextCursor",
+          "sort",
+          "order",
+          "summary"
+        ],
+        "type": "object"
+      },
+      "Leaderboard": {
+        "additionalProperties": false,
+        "description": "Leaderboard response. All fields are returned, including explicit nulls for nullable fields.",
+        "properties": {
+          "competitionEndsAt": {
+            "description": "Competition deadline as Unix seconds since 1970-01-01 UTC, or null when unset. Display in America/New_York.",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mode": {
+            "$ref": "#/components/schemas/LiveMode",
+            "description": "Always `live`."
+          },
+          "players": {
+            "description": "Teams and their all-time records, across all versions.",
+            "items": {
+              "$ref": "#/components/schemas/Player"
+            },
+            "type": "array"
+          },
+          "ratingK": {
+            "description": "Per-game Elo update factor; currently 8.",
+            "format": "double",
+            "type": "number"
+          },
+          "ratingSystem": {
+            "$ref": "#/components/schemas/RatingSystem",
+            "description": "Always `elo`; label ratings “Elo” in your interface."
+          },
+          "schedulingOpen": {
+            "description": "Whether scheduling is currently open.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "mode",
+          "ratingSystem",
+          "ratingK",
+          "players",
+          "competitionEndsAt",
+          "schedulingOpen"
+        ],
+        "type": "object"
+      },
+      "LiveMode": {
+        "description": "Live arena service mode.",
+        "enum": [
+          "live"
+        ],
+        "type": "string"
+      },
+      "OutcomeRecord": {
+        "additionalProperties": false,
+        "description": "Win/loss/draw counts from the stated perspective. Each count is a nonnegative integer. This object has no `games` field.",
+        "properties": {
+          "draws": {
+            "description": "Games drawn.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "losses": {
+            "description": "Games lost.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "wins": {
+            "description": "Games won.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "wins",
+          "losses",
+          "draws"
+        ],
+        "type": "object"
+      },
+      "Phase": {
+        "description": "Stage of the protocol in which a failure occurred.",
+        "enum": [
+          "initialization",
+          "observation",
+          "move"
+        ],
+        "type": "string"
+      },
+      "Player": {
+        "additionalProperties": false,
+        "description": "A team on the leaderboard. All fields are present. Ratings and all-time records belong to the team across submitted versions; `history` is an ordered array of Elo values without timestamps.",
+        "properties": {
+          "activeRecord": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/VersionStats",
+                "description": "Completed-game counts for the currently active version against all opponent versions; null without an active bot. Elo and top-level counts remain all-time."
+              }
+            ]
+          },
+          "activeSubmissionId": {
+            "description": "Active bot submission.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activeVersion": {
+            "description": "Active bot version; null without an active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "draws": {
+            "description": "All-time completed-game counts across versions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "external": {
+            "description": "Current administrator-set external classification. Independent of staff; grants no permissions.",
+            "type": "boolean"
+          },
+          "games": {
+            "description": "All-time completed-game counts across versions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "history": {
+            "description": "Recorded rating history.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Team ID and display name.",
+            "type": "string"
+          },
+          "losses": {
+            "description": "All-time completed-game counts across versions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Team ID and display name.",
+            "type": "string"
+          },
+          "notes": {
+            "description": "Public team notes, shown in standings and matrix tooltips. Private membership is not returned.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "provisional": {
+            "description": "True for an active team with fewer than 20 games, except the fixed baseline.py reference.",
+            "type": "boolean"
+          },
+          "rating": {
+            "description": "Per-team Elo; baseline.py is fixed at 1000. Other teams have null without an active bot.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "staff": {
+            "description": "Current administrator-set staff classification. Public label only; grants no permissions.",
+            "type": "boolean"
+          },
+          "wins": {
+            "description": "All-time completed-game counts across versions.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "staff",
+          "external",
+          "id",
+          "name",
+          "notes",
+          "rating",
+          "wins",
+          "draws",
+          "losses",
+          "games",
+          "activeRecord",
+          "history",
+          "activeSubmissionId",
+          "activeVersion",
+          "provisional"
+        ],
+        "type": "object"
+      },
+      "PlayingGame": {
+        "additionalProperties": false,
+        "description": "One running-match row from `playing`. All listed fields are present. This snapshot contains metadata only; no board, observations, or protocol are exposed.",
+        "properties": {
+          "black": {
+            "description": "Black team’s current display name.",
+            "type": "string"
+          },
+          "blackCurrentVersion": {
+            "description": "Black’s currently active version, or null without an active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "blackExternal": {
+            "description": "Current Black team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "blackPlayerId": {
+            "description": "Black team ID.",
+            "type": "string"
+          },
+          "blackStaff": {
+            "description": "Current Black team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "blackVersion": {
+            "description": "Assigned Black submission version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "createdAt": {
+            "description": "Match start as an ISO timestamp.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Eight-character game ID.",
+            "type": "string"
+          },
+          "plies": {
+            "description": "Unavailable while the game is running.",
+            "type": "null"
+          },
+          "reason": {
+            "description": "Empty string while running.",
+            "type": "string"
+          },
+          "result": {
+            "description": "Unavailable while the game is running.",
+            "type": "null"
+          },
+          "status": {
+            "$ref": "#/components/schemas/PlayingStatus",
+            "description": "Always `playing`."
+          },
+          "white": {
+            "description": "White team’s current display name.",
+            "type": "string"
+          },
+          "whiteCurrentVersion": {
+            "description": "White’s currently active version, or null without an active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "whiteExternal": {
+            "description": "Current White team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "whitePlayerId": {
+            "description": "White team ID.",
+            "type": "string"
+          },
+          "whiteStaff": {
+            "description": "Current White team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "whiteVersion": {
+            "description": "Assigned White submission version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "whiteStaff",
+          "whiteExternal",
+          "blackStaff",
+          "blackExternal",
+          "id",
+          "status",
+          "white",
+          "black",
+          "whitePlayerId",
+          "blackPlayerId",
+          "whiteVersion",
+          "blackVersion",
+          "whiteCurrentVersion",
+          "blackCurrentVersion",
+          "createdAt",
+          "result",
+          "plies",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "PlayingStatus": {
+        "description": "Status of a running game.",
+        "enum": [
+          "playing"
+        ],
+        "type": "string"
+      },
+      "Protocol": {
+        "additionalProperties": false,
+        "description": "A bounded capture of protocol events for a completed game. Both fields are present when the enclosing `protocol` is non-null.",
+        "properties": {
+          "events": {
+            "description": "Recorded protocol exchanges in capture order. An empty array contains no recorded events.",
+            "items": {
+              "$ref": "#/components/schemas/ProtocolEvent"
+            },
+            "type": "array"
+          },
+          "truncated": {
+            "description": "True if the capture limit was reached; the events are not a complete transcript.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "events",
+          "truncated"
+        ],
+        "type": "object"
+      },
+      "ProtocolEvent": {
+        "additionalProperties": false,
+        "description": "One exchange in `Protocol.events`. All five fields are present; `atMs` is a nonnegative integer measured in milliseconds. Input is sent by the arena; output is sent by the bot.",
+        "properties": {
+          "atMs": {
+            "description": "Elapsed milliseconds.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "direction": {
+            "$ref": "#/components/schemas/Direction",
+            "description": "`input` (arena → bot) or `output` (bot → arena)."
+          },
+          "ply": {
+            "description": "Half-move index.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "side": {
+            "$ref": "#/components/schemas/Side",
+            "description": "`white` or `black`."
+          },
+          "text": {
+            "description": "Sanitized protocol text.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "atMs",
+          "ply",
+          "side",
+          "direction",
+          "text"
+        ],
+        "type": "object"
+      },
+      "RatingHistory": {
+        "properties": {
+          "computedAt": {
+            "description": "UTC Unix milliseconds when the source snapshot was read successfully.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "games": {
+            "description": "Completed games replayed, across all teams including hidden teams.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "ratingK": {
+            "description": "K used for reconstruction (currently 8).",
+            "format": "double",
+            "type": "number"
+          },
+          "teams": {
+            "description": "Histories for visible teams. Join by `teamId`; array order does not indicate rank.",
+            "items": {
+              "$ref": "#/components/schemas/TeamRatingHistory"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "computedAt",
+          "games",
+          "ratingK",
+          "teams"
+        ],
+        "type": "object"
+      },
+      "RatingPoint": {
+        "properties": {
+          "at": {
+            "description": "UTC Unix timestamp in milliseconds, at game completion.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "rating": {
+            "description": "Unsmoothed floating-point Elo after the game, reconstructed using current rules.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "at",
+          "rating"
+        ],
+        "type": "object"
+      },
+      "RatingSystem": {
+        "description": "Per-team Elo rating system.",
+        "enum": [
+          "elo"
+        ],
+        "type": "string"
+      },
+      "Replay": {
+        "additionalProperties": false,
+        "description": "A completed replay. No live board or observations are exposed.",
+        "properties": {
+          "black": {
+            "description": "Black team name recorded at play time.",
+            "type": "string"
+          },
+          "blackCurrentVersion": {
+            "description": "Current active Black version, or null without an active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "blackExternal": {
+            "description": "Current Black team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "blackPlayerId": {
+            "description": "Black team ID when available.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "blackStaff": {
+            "description": "Current Black team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "blackVersion": {
+            "description": "Played Black submission version when available.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "description": "Recorded completion timestamp (RFC 3339), matching the Games table's played time.\nPGN exports use its calendar date in America/New_York.",
+            "format": "date-time",
+            "type": "string"
+          },
+          "frames": {
+            "description": "All recorded positions in ply order, including the initial frame.",
+            "items": {
+              "$ref": "#/components/schemas/Frame"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Eight-character completed game ID.",
+            "type": "string"
+          },
+          "reason": {
+            "description": "Sanitized termination reason.",
+            "type": "string"
+          },
+          "result": {
+            "description": "Final result: `1-0`, `0-1`, or `1/2-1/2`.",
+            "type": "string"
+          },
+          "rulesVersion": {
+            "description": "Recorded rules version; omitted when unavailable.",
+            "type": "string"
+          },
+          "timeControl": {
+            "$ref": "#/components/schemas/TimeControl",
+            "description": "Recorded clock configuration; omitted when unavailable."
+          },
+          "white": {
+            "description": "White team name recorded at play time.",
+            "type": "string"
+          },
+          "whiteCurrentVersion": {
+            "description": "Current active White version, or null without an active bot.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "whiteExternal": {
+            "description": "Current White team's administrator-set external classification.",
+            "type": "boolean"
+          },
+          "whitePlayerId": {
+            "description": "White team ID when available.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "whiteStaff": {
+            "description": "Current White team's administrator-set staff classification, not a historical snapshot.",
+            "type": "boolean"
+          },
+          "whiteVersion": {
+            "description": "Played White submission version when available.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "whiteStaff",
+          "whiteExternal",
+          "blackStaff",
+          "blackExternal",
+          "createdAt",
+          "id",
+          "white",
+          "black",
+          "result",
+          "reason",
+          "frames",
+          "whitePlayerId",
+          "blackPlayerId",
+          "whiteVersion",
+          "blackVersion",
+          "whiteCurrentVersion",
+          "blackCurrentVersion"
+        ],
+        "type": "object"
+      },
+      "SearchSummary": {
+        "additionalProperties": false,
+        "description": "Totals across the entire matching completed-game snapshot. Returned on the first sorted page; the enclosing `summary` field is null on subsequent pages.",
+        "properties": {
+          "team1": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TeamSearchRecord",
+                "description": "Record relative to the `white` search; null when that search is blank."
+              }
+            ]
+          },
+          "team2": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TeamSearchRecord",
+                "description": "Record relative to the `black` search; null when that search is blank."
+              }
+            ]
+          },
+          "total": {
+            "description": "Number of matching completed games.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "white": {
+            "$ref": "#/components/schemas/OutcomeRecord",
+            "description": "Results from White’s perspective, including games ambiguous for the team searches."
+          }
+        },
+        "required": [
+          "total",
+          "white",
+          "team1",
+          "team2"
+        ],
+        "type": "object"
+      },
+      "Side": {
+        "description": "Bot color. Observation strings retain a1-through-h8 order for both sides.",
+        "enum": [
+          "white",
+          "black"
+        ],
+        "type": "string"
+      },
+      "TeamRatingHistory": {
+        "properties": {
+          "external": {
+            "description": "Current administrator-set external classification. Independent of staff; grants no permissions.",
+            "type": "boolean"
+          },
+          "points": {
+            "description": "At most 602 completion-ordered samples, retaining the first and latest values.\nEmpty when no rated games have been recorded.",
+            "items": {
+              "$ref": "#/components/schemas/RatingPoint"
+            },
+            "type": "array"
+          },
+          "staff": {
+            "description": "Current administrator-set staff classification. Public label only; grants no permissions.",
+            "type": "boolean"
+          },
+          "teamId": {
+            "description": "Team identifier; matches `players[].id` in `/api/leaderboard`.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "staff",
+          "external",
+          "teamId",
+          "points"
+        ],
+        "type": "object"
+      },
+      "TeamSearchRecord": {
+        "additionalProperties": false,
+        "description": "Search-relative counts. When both color orientations match, the result is counted only in `ambiguous`. The sum of all four fields equals `SearchSummary.total`.",
+        "properties": {
+          "ambiguous": {
+            "description": "Games where both search orientations match, so no team-relative outcome is assigned.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "draws": {
+            "description": "Unambiguously matched drawn games.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "losses": {
+            "description": "Unambiguously matched games lost by the searched team.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "wins": {
+            "description": "Unambiguously matched games won by the searched team.",
+            "format": "int64",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "wins",
+          "losses",
+          "draws",
+          "ambiguous"
+        ],
+        "type": "object"
+      },
+      "TeamVersion": {
+        "additionalProperties": false,
+        "description": "One submitted version in `versions`. All fields are present. Counts apply to this version across all time.",
+        "properties": {
+          "active": {
+            "description": "Whether this version is currently active.",
+            "type": "boolean"
+          },
+          "createdAt": {
+            "description": "Submission creation time as an ISO timestamp.",
+            "type": "string"
+          },
+          "draws": {
+            "description": "Games drawn by this version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "games": {
+            "description": "Total completed games: wins + draws + losses.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "losses": {
+            "description": "Games lost by this version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "version": {
+            "description": "Positive version number assigned to this team’s submission.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "wins": {
+            "description": "Games won by this version.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "createdAt",
+          "active",
+          "wins",
+          "draws",
+          "losses",
+          "games"
+        ],
+        "type": "object"
+      },
+      "TeamVersions": {
+        "additionalProperties": false,
+        "description": "One page of a team’s submitted versions.",
+        "properties": {
+          "external": {
+            "description": "Current administrator-set external classification. Independent of staff; grants no permissions.",
+            "type": "boolean"
+          },
+          "nextCursor": {
+            "description": "Pass as `cursor` to load older versions; null on the final page.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "staff": {
+            "description": "Current administrator-set staff classification. Public label only; grants no permissions.",
+            "type": "boolean"
+          },
+          "teamId": {
+            "description": "Requested team ID.",
+            "type": "string"
+          },
+          "versions": {
+            "description": "Up to 50 submitted versions, newest first.",
+            "items": {
+              "$ref": "#/components/schemas/TeamVersion"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "staff",
+          "external",
+          "teamId",
+          "versions",
+          "nextCursor"
+        ],
+        "type": "object"
+      },
+      "TimeControl": {
+        "additionalProperties": false,
+        "description": "Optional replay metadata describing the clock configuration. When present, both fields are numbers in seconds.",
+        "properties": {
+          "baseSeconds": {
+            "description": "Initial time allotted to each player.",
+            "format": "double",
+            "type": "number"
+          },
+          "incrementSeconds": {
+            "description": "Time added to the moving player’s clock after a successful move; 0 means no increment.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "baseSeconds",
+          "incrementSeconds"
+        ],
+        "type": "object"
+      },
+      "TranscriptEvent": {
+        "additionalProperties": false,
+        "description": "One entry in a failure report’s recent exchange. The enclosing `FailureReport` supplies the side and ply.",
+        "properties": {
+          "atMs": {
+            "description": "Elapsed milliseconds when available; null means no timestamp was recorded.",
+            "format": "int64",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "direction": {
+            "$ref": "#/components/schemas/Direction",
+            "description": "`input` means arena → bot; `output` means bot → arena."
+          },
+          "text": {
+            "description": "Sanitized protocol line; omitted content may be represented by a redaction placeholder.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "atMs",
+          "direction",
+          "text"
+        ],
+        "type": "object"
+      },
+      "VersionStats": {
+        "additionalProperties": false,
+        "properties": {
+          "draws": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "games": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "losses": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "wins": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "games",
+          "wins",
+          "draws",
+          "losses"
+        ],
+        "type": "object"
+      },
+      "Warning": {
+        "additionalProperties": false,
+        "description": "One public capture warning. Both fields are present.",
+        "properties": {
+          "code": {
+            "description": "Currently `stderr_limit`, meaning the bot’s stderr capture reached its limit. Accept unknown future codes.",
+            "type": "string"
+          },
+          "side": {
+            "$ref": "#/components/schemas/Side",
+            "description": "`white` or `black`; the affected bot."
+          }
+        },
+        "required": [
+          "side",
+          "code"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "Fog of War public API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/games": {
+      "get": {
+        "description": "Defaults to sort=played and order=desc. Keep filters and sort unchanged\nbetween pages. A cursor fixes a completed-game snapshot; restart without one\nto refresh or change the search. Only the first sorted page includes totals.\nThe playing snapshot is separate, unfiltered, and unpaginated. Replace it on refresh.\nTeam-relative outcomes require a nonempty white search and colors=any.\nNames are those recorded at play time; a trailing vN matches the exact played version.",
+        "operationId": "games",
+        "parameters": [
+          {
+            "description": "Opaque nextCursor from the preceding sorted page. Keep filters and sort unchanged.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "maxLength": 100,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort key; defaults to `played`, ordered by completion time.",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "default": "played",
+              "oneOf": [
+                {
+                  "enum": [
+                    "white",
+                    "black",
+                    "result",
+                    "plies",
+                    "played"
+                  ],
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Sort direction.",
+            "in": "query",
+            "name": "order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "oneOf": [
+                {
+                  "enum": [
+                    "asc",
+                    "desc"
+                  ],
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Page size, from 1 to 100.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Exact team ID from the leaderboard; matches either color.",
+            "in": "query",
+            "name": "player",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Case-insensitive literal team-name substring, at most 80 printable characters. Append `vN` for an exact played version, e.g. `Uniform v2`. `v2` alone matches any team’s second version.",
+            "in": "query",
+            "name": "white",
+            "required": false,
+            "schema": {
+              "maxLength": 80,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Same syntax as `white`; searches Black in fixed-color mode or the opponent in either-color mode.",
+            "in": "query",
+            "name": "black",
+            "required": false,
+            "schema": {
+              "maxLength": 80,
+              "type": "string"
+            }
+          },
+          {
+            "description": "`fixed` applies each search to its named color. `any` treats `white` as the first team and `black` as its opponent, regardless of color. Name/version pairs swap together.",
+            "in": "query",
+            "name": "colors",
+            "required": false,
+            "schema": {
+              "default": "fixed",
+              "oneOf": [
+                {
+                  "enum": [
+                    "fixed",
+                    "any"
+                  ],
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          {
+            "description": "Outcome filter. Team-relative outcomes require a nonempty `white` search and `colors=any`. Omit to include all outcomes.",
+            "in": "query",
+            "name": "outcome",
+            "required": false,
+            "schema": {
+              "enum": [
+                "white",
+                "black",
+                "draw",
+                "decisive",
+                "team-won",
+                "team-lost"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "games": [],
+                  "nextCursor": null,
+                  "order": "desc",
+                  "playing": [],
+                  "sort": "played",
+                  "summary": {
+                    "team1": null,
+                    "team2": null,
+                    "total": 0,
+                    "white": {
+                      "draws": 0,
+                      "losses": 0,
+                      "wins": 0
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/GamesPage"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid arguments or cursor; query extraction can return plain text."
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "List games"
+      }
+    },
+    "/api/games/{id}": {
+      "get": {
+        "operationId": "replays",
+        "parameters": [
+          {
+            "description": "Completed game ID: exactly eight lowercase ASCII letters or digits.",
+            "example": "a1b2c3d4",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 8,
+              "minLength": 8,
+              "pattern": "^[a-z0-9]{8}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "black": "Hidden Knights",
+                  "blackCurrentVersion": 3,
+                  "blackExternal": false,
+                  "blackPlayerId": "team-knights",
+                  "blackStaff": false,
+                  "blackVersion": 2,
+                  "createdAt": "2026-09-20T16:00:00Z",
+                  "frames": [
+                    {
+                      "black": "????????????????????????????????----------------pppppppprnbqkbnr",
+                      "board": "RNBQKBNRPPPPPPPP--------------------------------pppppppprnbqkbnr",
+                      "clocks": [
+                        180.0,
+                        180.0
+                      ],
+                      "move": null,
+                      "ply": 0,
+                      "white": "RNBQKBNRPPPPPPPP----------------????????????????????????????????"
+                    }
+                  ],
+                  "id": "a1b2c3d4",
+                  "reason": "Game completed",
+                  "result": "1/2-1/2",
+                  "white": "Uniform",
+                  "whiteCurrentVersion": 1,
+                  "whiteExternal": false,
+                  "whitePlayerId": "team-uniform",
+                  "whiteStaff": true,
+                  "whiteVersion": 1
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Replay"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid arguments or cursor; query extraction can return plain text."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "Retrieve a replay"
+      }
+    },
+    "/api/games/{id}/diagnostics": {
+      "get": {
+        "operationId": "diagnostics",
+        "parameters": [
+          {
+            "description": "Completed game ID: exactly eight lowercase ASCII letters or digits.",
+            "example": "a1b2c3d4",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "maxLength": 8,
+              "minLength": 8,
+              "pattern": "^[a-z0-9]{8}$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "game": "a1b2c3d4",
+                  "message": "No protocol failure report was recorded for this game.",
+                  "protocol": null,
+                  "replayAvailable": true,
+                  "reports": [],
+                  "state": "completed",
+                  "warnings": []
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/GameDiagnostics"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid arguments or cursor; query extraction can return plain text."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "Retrieve diagnostics"
+      }
+    },
+    "/api/leaderboard": {
+      "get": {
+        "operationId": "teams",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "competitionEndsAt": null,
+                  "mode": "live",
+                  "players": [
+                    {
+                      "activeRecord": {
+                        "draws": 0,
+                        "games": 0,
+                        "losses": 0,
+                        "wins": 0
+                      },
+                      "activeSubmissionId": "example-submission",
+                      "activeVersion": 1,
+                      "draws": 0,
+                      "external": false,
+                      "games": 0,
+                      "history": [],
+                      "id": "team-uniform",
+                      "losses": 0,
+                      "name": "Uniform",
+                      "notes": [
+                        "Starter bot"
+                      ],
+                      "provisional": true,
+                      "rating": 1500.0,
+                      "staff": true,
+                      "wins": 0
+                    }
+                  ],
+                  "ratingK": 8,
+                  "ratingSystem": "elo",
+                  "schedulingOpen": true
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/Leaderboard"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "Get leaderboard"
+      }
+    },
+    "/api/leaderboard/history": {
+      "get": {
+        "description": "Get lifetime Elo history for all visible teams without a token, arguments, or pagination.\nJoin each `teamId` to `players[].id` from `/api/leaderboard` to obtain team names.\n\nCompleted games are replayed in completion order using today's K=8, with `baseline.py`\nfixed at 1000. This does not alter live standings; reconstructed ratings can differ from\nratings originally calculated under earlier rules. Values are unsmoothed; the website's\nvisual curve smoothing is not applied to this response.\n\nEach team has at most 602 completion-ordered samples, preserving its first and latest\nvalues and sampling intermediate games. A team without rated games has an empty `points`\narray. Hidden or removed teams are omitted. Both `computedAt` and `points[].at` are UTC\nUnix milliseconds; pass them directly to JavaScript's `new Date(value)`.\n\nThe cache incorporates new completed games in the background approximately every 30\nseconds and fully rebuilds hourly. Requests read the cache and never replay results.\nNo separate live-rating point is appended. Check `computedAt` for freshness: a failed\nrefresh retains the last good snapshot, while an unprepared cache returns 503.\nPoll no more often than every 30 seconds. For 429 or 503, use bounded backoff and honor\n`Retry-After` when present.",
+        "operationId": "rating_history",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "computedAt": 1790007200000,
+                  "games": 3,
+                  "ratingK": 8,
+                  "teams": [
+                    {
+                      "external": false,
+                      "points": [
+                        {
+                          "at": 1790000000000,
+                          "rating": 1504.0
+                        },
+                        {
+                          "at": 1790000060000,
+                          "rating": 1499.907912
+                        },
+                        {
+                          "at": 1790000120000,
+                          "rating": 1500.25
+                        }
+                      ],
+                      "staff": false,
+                      "teamId": "team-uniform"
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/RatingHistory"
+                }
+              }
+            },
+            "description": "Reconstructed rating history"
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "Get Elo history"
+      }
+    },
+    "/api/leaderboard/{team}/versions": {
+      "get": {
+        "operationId": "versions",
+        "parameters": [
+          {
+            "description": "Positive nextCursor from the preceding page. Returns older versions; omit for newest first.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Exact team ID from the leaderboard.",
+            "example": "team-uniform",
+            "in": "path",
+            "name": "team",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "example": {
+                  "external": false,
+                  "nextCursor": null,
+                  "staff": false,
+                  "teamId": "team-uniform",
+                  "versions": [
+                    {
+                      "active": true,
+                      "createdAt": "2026-09-20T16:00:00Z",
+                      "draws": 2,
+                      "games": 10,
+                      "losses": 3,
+                      "version": 1,
+                      "wins": 5
+                    }
+                  ]
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/TeamVersions"
+                }
+              }
+            },
+            "description": "Successful response"
+          },
+          "400": {
+            "description": "Invalid arguments or cursor; query extraction can return plain text."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            },
+            "description": "Resource not found"
+          },
+          "429": {
+            "description": "Rate limit exceeded; honor Retry-After."
+          },
+          "503": {
+            "description": "Service unavailable; use bounded backoff."
+          }
+        },
+        "summary": "List team versions"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://6s890.lids.mit.edu"
+    }
+  ]
+}
